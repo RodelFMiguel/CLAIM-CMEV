@@ -1,0 +1,491 @@
+base_prices.yaml:
+  class_multipliers:
+    hatchback_small:
+      multiplier: '0.85'
+      note: smaller panels and cheaper part supply
+    sedan_standard:
+      multiplier: '1.00'
+      note: reference class
+    suv_crossover:
+      dearer parts: null
+      more paint area: null
+      multiplier: '1.20'
+      note: larger panels
+    van_commercial:
+      multiplier: '1.30'
+      note: largest panels and commercial part supply
+  cost_basis: single_part_pre_tax_no_discount_v1
+  currency: SGD
+  pairs:
+    back-bumper:
+      paint:
+        note: full bumper refinish
+        price: '360.00'
+      repair:
+        note: plastic bumper repair labour
+        price: '260.00'
+      replace:
+        note: rear bumper cover supply only
+        price: '720.00'
+    back-door:
+      paint:
+        note: rear door refinish
+        price: '400.00'
+      repair:
+        note: rear door skin repair labour
+        price: '330.00'
+      replace:
+        note: rear door shell supply only
+        price: '1100.00'
+    back-windshield:
+      replace:
+        note: tempered rear screen supply
+        price: '520.00'
+    fender:
+      paint:
+        note: wing refinish
+        price: '320.00'
+      repair:
+        note: front wing dent repair labour
+        price: '250.00'
+      replace:
+        note: bolt-on wing supply only
+        price: '480.00'
+    front-bumper:
+      paint:
+        materials and labour: null
+        note: full bumper refinish
+        price: '380.00'
+      repair:
+        note: plastic bumper crack or dent repair labour
+        price: '280.00'
+      replace:
+        note: bumper cover supply only
+        price: '800.00'
+    front-door:
+      paint:
+        note: door refinish
+        price: '420.00'
+      repair:
+        note: door skin dent repair labour
+        price: '350.00'
+      replace:
+        note: door shell supply only
+        price: '1200.00'
+    grille:
+      replace:
+        note: front grille supply
+        price: '260.00'
+    headlight:
+      replace:
+        note: halogen or basic LED headlamp unit supply
+        price: '550.00'
+    hood:
+      paint:
+        note: large horizontal panel refinish
+        price: '450.00'
+      repair:
+        note: steel panel dent repair labour
+        price: '320.00'
+      replace:
+        note: bonnet panel supply only
+        price: '900.00'
+    mirror:
+      paint:
+        note: mirror cap refinish
+        price: '150.00'
+      replace:
+        note: powered wing mirror assembly supply
+        price: '280.00'
+    quarter-panel:
+      paint:
+        note: rear quarter refinish
+        price: '400.00'
+      repair:
+        note: welded rear quarter repair labour
+        price: '380.00'
+      replace:
+        note: welded quarter section supply only
+        price: '1400.00'
+    tail-light:
+      replace:
+        note: rear lamp cluster supply
+        price: '320.00'
+    trunk:
+      paint:
+        note: boot lid refinish
+        price: '420.00'
+      repair:
+        note: boot lid dent repair labour
+        price: '300.00'
+      replace:
+        note: boot lid supply only
+        price: '850.00'
+    windshield:
+      repair:
+        note: resin chip repair labour
+        price: '120.00'
+      replace:
+        note: laminated windscreen glass supply
+        price: '750.00'
+  reference_class: sedan_standard
+  status: proposed
+  version: base-prices-2026.09.1
+cost_table.yaml:
+  base_case_aggregation: median
+  config_version: cost-table-config-2026.10.2
+  conformal: cqr
+  conformal_decision: 'Selected on validation and frozen. cqr_log_ratio fits one log-scale
+    offset on the calibration partition only (seed 20260924: Q = 0.080044 from 578
+    scores); validation coverage 0.7630 without it (673/882) and 0.9059 with it (799/882).
+    The offset is refitted on the calibration partition of every build and recorded
+    in calibration.json.'
+  lightgbm:
+    cat_smooth: '10.0'
+    early_stopping_rounds: 50
+    feature_fraction: '1.0'
+    lambda_l2: '1.0'
+    learning_rate: '0.05'
+    min_data_in_leaf: 20
+    min_data_per_group: 100
+    n_estimators: 400
+    num_leaves: 15
+    row_unit: base_case_median
+    seed: 20260922
+    target: log_amount
+  lightgbm_status: compared
+  method: lightgbm_quantile
+  method_selection:
+    default_switched: The user chose on 2026-10-02 to make the selected method the
+      default. lightgbm is a core dependency and the app image installs libgomp1,
+      because a default build runs inside cmev-cost-bootstrap and in every test environment.
+      The contingency fallback stays buildable with --method empirical_percentile.
+    evidence: 'Validation, support threshold 8, conformal selected per method on validation
+      (cqr for both): empirical_percentile coverage 0.9059 (799/882), median width
+      207.41; lightgbm_quantile coverage 0.8866 (782/882), median width 189.33. Both
+      inside 0.85-0.95.'
+    report: artifacts/evaluation/m7-method-comparison/report.md
+    reproduce: python pipelines/costs/eval_cost_table.py compare --seed 20260924 --out
+      artifacts/evaluation/m7-method-comparison
+    rule: Among methods whose validation coverage is inside target_coverage_band,
+      select the narrower median served range. On a tie, or if no method qualifies,
+      keep empirical_percentile.
+    rule_fixed_on: 2026-10-02, before any comparison result (docs/plans/m7-lightgbm-quantile-plan.md)
+    selected: lightgbm_quantile
+    selected_on: validation partition, generator gen-2026.09.1 seed 20260924, split
+      split-2026.09.1
+    status: selected on validation (synthetic evidence only) and adopted as the default
+      method on 2026-10-02
+  min_independent_base_cases: 8
+  nominal_coverage: '0.90'
+  percentile_definition: linear
+  quantiles:
+  - '0.05'
+  - '0.95'
+  rounding:
+    mode: ROUND_HALF_UP
+    places: 2
+  status: proposed
+  support_group_edges:
+  - 3
+  - 5
+  - 8
+  - 12
+  - 16
+  - 20
+  support_selection_evidence:
+    result: Uncalibrated validation coverage 3:0.7454 (974 rec), 5:0.7482 (953), 8:0.7630
+      (882), 12:0.7588 (680); 20 not selectable (26 rec). 8 is closest to nominal
+      0.90.
+    selected_on: validation partition, generator gen-2026.09.1 seed 20260924, split
+      split-2026.09.1
+    status: frozen (proposed policy, synthetic evidence only)
+    sweep_file: support_sweep.json in each published table
+  support_sweep:
+    candidates:
+    - 3
+    - 5
+    - 8
+    - 12
+    - 20
+    criterion: validation coverage closest to nominal_coverage
+    min_evaluated_records: 50
+    selected_on: validation
+    tie_break: larger threshold
+  target_coverage_band:
+  - '0.85'
+  - '0.95'
+  zero_width_allowed: true
+eligible_keys.yaml:
+  catalogue_parts:
+  - windshield
+  - back-windshield
+  - front-window
+  - back-window
+  - front-door
+  - back-door
+  - front-bumper
+  - back-bumper
+  - headlight
+  - tail-light
+  - hood
+  - trunk
+  - mirror
+  - roof
+  - grille
+  - rocker-panel
+  - quarter-panel
+  - fender
+  cost_basis: single_part_pre_tax_no_discount_v1
+  currency: SGD
+  eligible:
+    back-bumper:
+    - repair
+    - replace
+    - paint
+    back-door:
+    - repair
+    - replace
+    - paint
+    back-windshield:
+    - replace
+    fender:
+    - repair
+    - replace
+    - paint
+    front-bumper:
+    - repair
+    - replace
+    - paint
+    front-door:
+    - repair
+    - replace
+    - paint
+    grille:
+    - replace
+    headlight:
+    - replace
+    hood:
+    - repair
+    - replace
+    - paint
+    mirror:
+    - replace
+    - paint
+    quarter-panel:
+    - repair
+    - replace
+    - paint
+    tail-light:
+    - replace
+    trunk:
+    - repair
+    - replace
+    - paint
+    windshield:
+    - repair
+    - replace
+  excluded_notes:
+    back-window: not in the reviewed v2 subset
+    back-windshield: tempered rear glass cannot be repaired and is never painted
+    front-window: not in the reviewed v2 subset
+    grille: grilles are replaced; plastic and chrome finishes are not painted
+    headlight: lamp units are replaced, not repaired or painted
+    mirror: mirror repair is not priced separately; the cap may be painted
+    rocker-panel: not in the reviewed v2 subset
+    roof: not in the reviewed v2 subset
+    tail-light: lamp units are replaced, not repaired or painted
+    windshield: glass is never painted; chip repair and replacement are priced
+  operations:
+  - repair
+  - replace
+  - paint
+  part_vocabulary_ref: data_contracts section 3.1 (21 HITL part codes)
+  status: proposed
+  vehicle_classes:
+  - hatchback_small
+  - sedan_standard
+  - suv_crossover
+  - van_commercial
+  version: eligible-keys-2026.09.1
+generator.yaml:
+  base_cases_per_key_spread: '0.5'
+  dates:
+    as_of_date: 2026-09-22
+    end: 2026-08-31
+    start: 2025-07-01
+  generator_version: gen-2026.09.1
+  injected_anomaly:
+    base_cases_per_key: 3
+    magnitudes:
+    - '0.25'
+    - '0.50'
+    - '-0.30'
+    prevalence: '0.10'
+    quotes_per_base_case: 1
+    seed_offset: 1
+  noise_model:
+    base_case_sigma: '0.12'
+    distribution: lognormal
+    factor_places: 6
+    quote_noise_sigma: '0.03'
+    workshop_sigma: '0.06'
+  quotes_per_base_case:
+    max: 5
+    min: 1
+  seed: 20260922
+  sparsity:
+    empty_key_fraction: '0.05'
+    sparse_base_cases:
+      max: 6
+      min: 2
+    sparse_key_fraction: '0.20'
+  status: proposed
+  total_records: 8000
+  workshop_count: 6
+splits.yaml:
+  cutoff_date: 2026-06-30
+  group_key: base_case_id
+  ratios:
+    calibration: '0.10'
+    test: '0.20'
+    train: '0.55'
+    validation: '0.15'
+  seed: 20260922
+  split_version: split-2026.09.1
+  status: proposed
+  stratify_by: cost_key
+taxonomy/cost_basis.yaml:
+  cost_basis: single_part_pre_tax_no_discount_v1
+  cost_key_fields:
+  - part_code
+  - operation
+  - vehicle_class
+  - currency
+  currency: SGD
+  discounts: excluded
+  excluded_from_key:
+  - side
+  - damage_type
+  - model_year
+  operations:
+    paint: paint materials and labour
+    repair: repair labour only
+    replace: part supply only
+  pooling: none
+  quantity: '1'
+  status: proposed
+  tax: excluded
+  taxonomy_version: cost-basis-1.0.0
+taxonomy/operations.yaml:
+  cost_eligible:
+  - repair
+  - replace
+  - paint
+  status: proposed
+  taxonomy_version: operations-1.0.0
+  values:
+  - repair
+  - replace
+  - paint
+  - other
+  - unknown
+taxonomy/parts.yaml:
+  background_label: background
+  parts:
+  - code: windshield
+    cost_eligible: true
+    hitl_title: Windshield
+    sided: false
+  - code: back-windshield
+    cost_eligible: true
+    hitl_title: Back-windshield
+    sided: false
+  - code: front-window
+    cost_eligible: true
+    hitl_title: Front-window
+    sided: true
+  - code: back-window
+    cost_eligible: true
+    hitl_title: Back-window
+    sided: true
+  - code: front-door
+    cost_eligible: true
+    hitl_title: Front-door
+    sided: true
+  - code: back-door
+    cost_eligible: true
+    hitl_title: Back-door
+    sided: true
+  - code: front-wheel
+    cost_eligible: false
+    hitl_title: Front-wheel
+    sided: true
+  - code: back-wheel
+    cost_eligible: false
+    hitl_title: Back-wheel
+    sided: true
+  - code: front-bumper
+    cost_eligible: true
+    hitl_title: Front-bumper
+    sided: false
+  - code: back-bumper
+    cost_eligible: true
+    hitl_title: Back-bumper
+    sided: false
+  - code: headlight
+    cost_eligible: true
+    hitl_title: Headlight
+    sided: true
+  - code: tail-light
+    cost_eligible: true
+    hitl_title: Tail-light
+    sided: true
+  - code: hood
+    cost_eligible: true
+    hitl_title: Hood
+    sided: false
+  - code: trunk
+    cost_eligible: true
+    hitl_title: Trunk
+    sided: false
+  - code: licence-plate
+    cost_eligible: false
+    hitl_title: License-plate
+    sided: false
+  - code: mirror
+    cost_eligible: true
+    hitl_title: Mirror
+    sided: true
+  - code: roof
+    cost_eligible: true
+    hitl_title: Roof
+    sided: false
+  - code: grille
+    cost_eligible: true
+    hitl_title: Grille
+    sided: false
+  - code: rocker-panel
+    cost_eligible: true
+    hitl_title: Rocker-panel
+    sided: true
+  - code: quarter-panel
+    cost_eligible: true
+    hitl_title: Quarter-panel
+    sided: true
+  - code: fender
+    cost_eligible: true
+    hitl_title: Fender
+    sided: true
+  status: frozen
+  supported_panel_list: all
+  taxonomy_version: parts-1.0.0
+taxonomy/vehicle_classes.yaml:
+  classes:
+  - hatchback_small
+  - sedan_standard
+  - suv_crossover
+  - van_commercial
+  status: proposed
+  taxonomy_version: vehicle-classes-0.1.0
+  unknown: unknown

@@ -1,0 +1,772 @@
+{
+  "partitions": {
+    "calibration": {
+      "base_cases": 215,
+      "membership_sha256": "44e858d624b2076e9f3b082a5e004234af0b76987dc8033c59f4198232380713",
+      "records": 613
+    },
+    "test": {
+      "base_cases": 463,
+      "membership_sha256": "78c3069d3d1a573a911109857e2ed328605c149708018766f874d05d448a167d",
+      "records": 1361
+    },
+    "train": {
+      "base_cases": 1233,
+      "membership_sha256": "d412d2a381e33a294f550e6daac79403d7ecf123caae6a85ff2174c704967add",
+      "records": 3614
+    },
+    "validation": {
+      "base_cases": 330,
+      "membership_sha256": "a9f4979e8e2e62c52a1e618e71f3023819b26b6b654fe3a0b8c4cecc48223361",
+      "records": 986
+    }
+  },
+  "split": {
+    "cutoff_date": "2026-06-30",
+    "group_key": "base_case_id",
+    "ratios": {
+      "calibration": "0.10",
+      "test": "0.20",
+      "train": "0.55",
+      "validation": "0.15"
+    },
+    "seed": 20260922,
+    "split_version": "split-2026.09.1",
+    "stratify_by": "cost_key"
+  },
+  "split_config_hash": "be65d2288635d29d94276cb0229e5a4012b7c80bea7b39655f38b09f4069b190",
+  "support_after_split": {
+    "back-bumper/paint/hatchback_small/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 1
+    },
+    "back-bumper/paint/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 12,
+      "validation": 3
+    },
+    "back-bumper/paint/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 17,
+      "validation": 4
+    },
+    "back-bumper/paint/van_commercial/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "back-bumper/repair/hatchback_small/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "back-bumper/repair/sedan_standard/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 16,
+      "validation": 4
+    },
+    "back-bumper/repair/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 17,
+      "validation": 4
+    },
+    "back-bumper/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 17,
+      "validation": 5
+    },
+    "back-bumper/replace/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 13,
+      "validation": 3
+    },
+    "back-bumper/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 3,
+      "validation": 1
+    },
+    "back-bumper/replace/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "back-bumper/replace/van_commercial/SGD": {
+      "calibration": 1,
+      "test": 1,
+      "train": 3,
+      "validation": 1
+    },
+    "back-door/paint/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 19,
+      "validation": 5
+    },
+    "back-door/paint/sedan_standard/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 7,
+      "validation": 2
+    },
+    "back-door/paint/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 12,
+      "validation": 3
+    },
+    "back-door/repair/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 18,
+      "validation": 5
+    },
+    "back-door/repair/sedan_standard/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 18,
+      "validation": 5
+    },
+    "back-door/repair/suv_crossover/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 7,
+      "validation": 2
+    },
+    "back-door/repair/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "back-door/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "back-door/replace/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "back-door/replace/van_commercial/SGD": {
+      "calibration": 1,
+      "test": 1,
+      "train": 3,
+      "validation": 1
+    },
+    "back-windshield/replace/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 13,
+      "validation": 3
+    },
+    "back-windshield/replace/sedan_standard/SGD": {
+      "calibration": 1,
+      "test": 2,
+      "train": 7,
+      "validation": 2
+    },
+    "back-windshield/replace/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 10,
+      "validation": 3
+    },
+    "back-windshield/replace/van_commercial/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "fender/paint/hatchback_small/SGD": {
+      "calibration": 1,
+      "test": 2,
+      "train": 6,
+      "validation": 2
+    },
+    "fender/paint/sedan_standard/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "fender/paint/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "fender/paint/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "fender/repair/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "fender/repair/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "fender/repair/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "fender/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "fender/replace/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 18,
+      "validation": 5
+    },
+    "fender/replace/sedan_standard/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "fender/replace/suv_crossover/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 1
+    },
+    "fender/replace/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 11,
+      "validation": 3
+    },
+    "front-bumper/paint/hatchback_small/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 7,
+      "validation": 2
+    },
+    "front-bumper/paint/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 12,
+      "validation": 3
+    },
+    "front-bumper/paint/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 11,
+      "validation": 3
+    },
+    "front-bumper/paint/van_commercial/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 3,
+      "validation": 1
+    },
+    "front-bumper/repair/hatchback_small/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "front-bumper/repair/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "front-bumper/repair/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "front-bumper/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "front-bumper/replace/hatchback_small/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "front-bumper/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "front-bumper/replace/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 19,
+      "validation": 5
+    },
+    "front-bumper/replace/van_commercial/SGD": {
+      "calibration": 1,
+      "test": 2,
+      "train": 6,
+      "validation": 2
+    },
+    "front-door/paint/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "front-door/paint/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 1
+    },
+    "front-door/paint/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "front-door/paint/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "front-door/repair/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 1
+    },
+    "front-door/repair/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 12,
+      "validation": 3
+    },
+    "front-door/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "front-door/replace/hatchback_small/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "front-door/replace/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 17,
+      "validation": 4
+    },
+    "front-door/replace/van_commercial/SGD": {
+      "calibration": 4,
+      "test": 7,
+      "train": 20,
+      "validation": 6
+    },
+    "grille/replace/hatchback_small/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 7,
+      "validation": 2
+    },
+    "grille/replace/sedan_standard/SGD": {
+      "calibration": 1,
+      "test": 1,
+      "train": 3,
+      "validation": 1
+    },
+    "grille/replace/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "grille/replace/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "headlight/replace/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 10,
+      "validation": 3
+    },
+    "headlight/replace/sedan_standard/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 15,
+      "validation": 4
+    },
+    "headlight/replace/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "headlight/replace/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 10,
+      "validation": 3
+    },
+    "hood/paint/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 2
+    },
+    "hood/paint/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "hood/paint/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "hood/paint/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 2
+    },
+    "hood/repair/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 15,
+      "validation": 4
+    },
+    "hood/repair/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "hood/repair/suv_crossover/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "hood/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 19,
+      "validation": 5
+    },
+    "hood/replace/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 10,
+      "validation": 3
+    },
+    "hood/replace/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "hood/replace/suv_crossover/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 7,
+      "validation": 2
+    },
+    "hood/replace/van_commercial/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "mirror/paint/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 10,
+      "validation": 3
+    },
+    "mirror/paint/sedan_standard/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "mirror/paint/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "mirror/paint/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 13,
+      "validation": 3
+    },
+    "mirror/replace/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "mirror/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "mirror/replace/suv_crossover/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 3,
+      "validation": 1
+    },
+    "mirror/replace/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 18,
+      "validation": 5
+    },
+    "quarter-panel/paint/hatchback_small/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 7,
+      "validation": 2
+    },
+    "quarter-panel/paint/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 10,
+      "validation": 3
+    },
+    "quarter-panel/paint/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "quarter-panel/paint/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 18,
+      "validation": 5
+    },
+    "quarter-panel/repair/hatchback_small/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "quarter-panel/repair/suv_crossover/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 16,
+      "validation": 4
+    },
+    "quarter-panel/repair/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "quarter-panel/replace/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 4,
+      "train": 10,
+      "validation": 3
+    },
+    "quarter-panel/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 1
+    },
+    "quarter-panel/replace/suv_crossover/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 2,
+      "validation": 0
+    },
+    "quarter-panel/replace/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "tail-light/replace/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 5,
+      "train": 14,
+      "validation": 4
+    },
+    "tail-light/replace/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 13,
+      "validation": 3
+    },
+    "tail-light/replace/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 10,
+      "validation": 3
+    },
+    "trunk/paint/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "trunk/paint/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 2
+    },
+    "trunk/paint/suv_crossover/SGD": {
+      "calibration": 1,
+      "test": 2,
+      "train": 7,
+      "validation": 2
+    },
+    "trunk/paint/van_commercial/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "trunk/repair/hatchback_small/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 2
+    },
+    "trunk/repair/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "trunk/repair/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    },
+    "trunk/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 6,
+      "train": 15,
+      "validation": 4
+    },
+    "trunk/replace/hatchback_small/SGD": {
+      "calibration": 1,
+      "test": 2,
+      "train": 7,
+      "validation": 2
+    },
+    "trunk/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "trunk/replace/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 12,
+      "validation": 3
+    },
+    "trunk/replace/van_commercial/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "windshield/repair/hatchback_small/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 19,
+      "validation": 5
+    },
+    "windshield/repair/sedan_standard/SGD": {
+      "calibration": 2,
+      "test": 5,
+      "train": 13,
+      "validation": 3
+    },
+    "windshield/repair/suv_crossover/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "windshield/repair/van_commercial/SGD": {
+      "calibration": 3,
+      "test": 7,
+      "train": 18,
+      "validation": 5
+    },
+    "windshield/replace/hatchback_small/SGD": {
+      "calibration": 4,
+      "test": 7,
+      "train": 20,
+      "validation": 5
+    },
+    "windshield/replace/sedan_standard/SGD": {
+      "calibration": 0,
+      "test": 1,
+      "train": 1,
+      "validation": 0
+    },
+    "windshield/replace/suv_crossover/SGD": {
+      "calibration": 2,
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    },
+    "windshield/replace/van_commercial/SGD": {
+      "calibration": 1,
+      "test": 3,
+      "train": 8,
+      "validation": 2
+    }
+  }
+}

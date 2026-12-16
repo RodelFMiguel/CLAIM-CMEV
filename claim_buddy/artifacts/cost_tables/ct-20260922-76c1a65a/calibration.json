@@ -1,0 +1,45 @@
+{
+  "applied": "cqr",
+  "fit": {
+    "adjustment": "[L*exp(-Q), U*exp(Q)], rounded once at publication",
+    "alpha": "0.10",
+    "group_definition": "one group: all keys supported at the frozen minimum support",
+    "method": "cqr_log_ratio",
+    "offset": "0.038684",
+    "partition": "calibration",
+    "rank": 522,
+    "score": "max(ln(L/y), ln(y/U)) per calibration record on unrounded train bounds",
+    "scores": 578
+  },
+  "selection": {
+    "candidates": [
+      {
+        "conformal": "none",
+        "coverage": 0.8175,
+        "covered": 721,
+        "evaluated_records": 882,
+        "mean_width": "203.79",
+        "median_width": "158.38",
+        "offset": null,
+        "zero_width_keys": 0
+      },
+      {
+        "conformal": "cqr",
+        "coverage": 0.8866,
+        "covered": 782,
+        "evaluated_records": 882,
+        "mean_width": "243.72",
+        "median_width": "189.33",
+        "offset": "0.038684",
+        "zero_width_keys": 0
+      }
+    ],
+    "criterion": "validation coverage closest to nominal; ties keep none",
+    "partition": "validation",
+    "selected": "cqr",
+    "selected_on": "validation",
+    "synthetic": true
+  },
+  "synthetic": true,
+  "table_version": "ct-20260922-76c1a65a"
+}

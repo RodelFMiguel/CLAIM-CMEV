@@ -1,0 +1,322 @@
+{
+  "as_of_date": "2026-09-22",
+  "base_case_aggregation": "median",
+  "base_prices_version": "base-prices-2026.09.1",
+  "build_id": "build-76c1a65a3a01",
+  "built_at": "2026-12-15T17:56:14.546727+00:00",
+  "built_by": "claim_cmev.costs.reference.build",
+  "calibration": {
+    "alpha": "0.10",
+    "applied": true,
+    "group_definition": "one group: all keys supported at the frozen minimum support",
+    "method": "cqr_log_ratio",
+    "offset": "0.038684",
+    "partition_ref": {
+      "ref": "splits.json#partitions.calibration",
+      "sha256": "44e858d624b2076e9f3b082a5e004234af0b76987dc8033c59f4198232380713"
+    },
+    "report_ref": "calibration.json",
+    "scores": 578
+  },
+  "code_revision": {
+    "commit": "2b336c05980e9720740423e210559e7a38d0347a",
+    "dirty": false
+  },
+  "config_version": "cost-table-config-2026.10.2",
+  "conformal": {
+    "alpha": "0.10",
+    "applied": true,
+    "group_definition": "one group: all keys supported at the frozen minimum support",
+    "method": "cqr_log_ratio",
+    "offset": "0.038684",
+    "partition_ref": {
+      "ref": "splits.json#partitions.calibration",
+      "sha256": "44e858d624b2076e9f3b082a5e004234af0b76987dc8033c59f4198232380713"
+    },
+    "report_ref": "calibration.json",
+    "scores": 578
+  },
+  "conformal_decision": {
+    "applied": "cqr",
+    "calibration_partition_sha256": "44e858d624b2076e9f3b082a5e004234af0b76987dc8033c59f4198232380713",
+    "frozen_in_config": true,
+    "note": "Selected on validation and frozen. cqr_log_ratio fits one log-scale offset on the calibration partition only (seed 20260924: Q = 0.080044 from 578 scores); validation coverage 0.7630 without it (673/882) and 0.9059 with it (799/882). The offset is refitted on the calibration partition of every build and recorded in calibration.json.",
+    "selected_on": "validation",
+    "validation_selected": "cqr"
+  },
+  "content_hash": "76c1a65a3a01de02aaa91f9ca93f05055696e8ae089a582511a569d52d5c9089",
+  "cost_basis": "single_part_pre_tax_no_discount_v1",
+  "cost_key_fields": [
+    "part_code",
+    "operation",
+    "vehicle_class",
+    "currency"
+  ],
+  "currency": "SGD",
+  "cutoff_date": "2026-06-30",
+  "eligible_key_count": 128,
+  "eligible_keys_hash": "a7643450cde9d6def357420f6a86e2196052801b831f661b2c97d018b8faadea",
+  "eligible_keys_version": "eligible-keys-2026.09.1",
+  "excluded_key_fields": [
+    "model_year",
+    "side",
+    "damage_type"
+  ],
+  "exclusions": [
+    {
+      "reason_code": "after_cutoff",
+      "record_count": 1161
+    }
+  ],
+  "exclusions_ref": "exclusions.csv",
+  "files": {
+    "calibration.json": "6170502662401feb23a48d47119ae77fc7da51791c3cb00860c080ed74ff0864",
+    "config.snapshot.yaml": "0fa367772dffc798fee9d2e6fa178f8e9ffc0a05715baed133da84d4bb1a1339",
+    "exclusions.csv": "c664d26cac05cc1fdb029640a334782ca0aec0817262b8932e7bd6ac6dc7d415",
+    "generator.json": "a3800e5892d19892b9eb2ac5e3dafc41f6420997e6654d489d99ffaba839908f",
+    "members.csv": "40139713186e660adbc9841cc7ed9712810ea11633657c39fe2edcd60023bb04",
+    "metrics.json": "5c48eab1ce9b8c04026307bd86e73fa6a2c08e5c72bbaf62552418b2a76fca5d",
+    "model.json": "cc21780d3ddff4348067c14382ef8b458b9bd677188c18668593600acd3b4f9e",
+    "model.lower.txt": "5f06b75b4d8b7bf29a7e48a00bb84c826b9523fdd69de5f1bb8a7413b5524d41",
+    "model.upper.txt": "5ec3a43b8da938db4142738a4792be7f36ffd670f3b107e5454229a88ddf2b0b",
+    "ranges.csv": "ffcec8e2d00ad5a7dc95b6fd827a5f227df381e4ef9c6ff4502a3d9929bd23e0",
+    "ranges.json": "f57fcd4eff0b3590aa44a6d79b4b5c7476d1b5c97d8f8b6543ef7794f1abd6f1",
+    "splits.json": "d5b1ddb4ed2c9274bd6569aef01263f48610fe12c19550da8d1c855d7ebf60f1",
+    "support_sweep.json": "eca24a46c2fe38c95c0e03a5007648b0b85a030f6accf0632c8382e3ea6fd123",
+    "test_reservation.json": "af0e842d1f1f0721effa6b5d4b87a43ae27e15fe798559fa9622df2022be508c"
+  },
+  "final_test_summary": {
+    "coverage": 0.8855,
+    "covered": 1060,
+    "evaluated_records": 1197,
+    "target_status": "met"
+  },
+  "generator_seed": 20260924,
+  "generator_version": "gen-2026.09.1",
+  "grid_key_count": 216,
+  "interval_integrity": {
+    "crossed_bounds": 0,
+    "crossed_fits_withheld": 0,
+    "zero_width_allowed": true,
+    "zero_width_keys": 0
+  },
+  "key_count": 85,
+  "learned_comparator": {
+    "method": "lightgbm_quantile",
+    "note": "this table is the learned method; the empirical method remains the contingency fallback",
+    "report_ref": "model.json",
+    "status": "run"
+  },
+  "lightgbm": {
+    "constant_fields": {
+      "cost_basis": "recorded, not a feature",
+      "currency": "recorded, not a feature"
+    },
+    "crossed_keys": [],
+    "early_stopping_partition": "validation",
+    "excluded_features": [
+      "model_year",
+      "side",
+      "damage_type",
+      "workshop_id",
+      "synthetic_date"
+    ],
+    "feature_levels": {
+      "operation": [
+        "paint",
+        "repair",
+        "replace"
+      ],
+      "part_code": [
+        "back-bumper",
+        "back-door",
+        "back-windshield",
+        "fender",
+        "front-bumper",
+        "front-door",
+        "grille",
+        "headlight",
+        "hood",
+        "mirror",
+        "quarter-panel",
+        "tail-light",
+        "trunk",
+        "windshield"
+      ],
+      "vehicle_class": [
+        "hatchback_small",
+        "sedan_standard",
+        "suv_crossover",
+        "van_commercial"
+      ]
+    },
+    "features": [
+      "part_code",
+      "operation",
+      "vehicle_class"
+    ],
+    "fit_partition": "train",
+    "library": "lightgbm",
+    "library_version": "4.7.0",
+    "method": "lightgbm_quantile",
+    "models": {
+      "lower": {
+        "early_stopped": true,
+        "model_file": "model.lower.txt",
+        "quantile": "0.05",
+        "train_pinball_loss": 0.0121,
+        "trees_allowed": 400,
+        "trees_used": 221,
+        "validation_pinball_loss": 0.014896
+      },
+      "upper": {
+        "early_stopped": true,
+        "model_file": "model.upper.txt",
+        "quantile": "0.95",
+        "train_pinball_loss": 0.011846,
+        "trees_allowed": 400,
+        "trees_used": 287,
+        "validation_pinball_loss": 0.015592
+      }
+    },
+    "predicted_keys": 122,
+    "raw_bound_places": 6,
+    "recipe": {
+      "cat_smooth": 10.0,
+      "deterministic": true,
+      "early_stopping_rounds": 50,
+      "feature_fraction": 1.0,
+      "force_row_wise": true,
+      "lambda_l2": 1.0,
+      "learning_rate": 0.05,
+      "min_data_in_leaf": 20,
+      "min_data_per_group": 100,
+      "n_estimators": 400,
+      "num_leaves": 15,
+      "num_threads": 1,
+      "seed": 20260922
+    },
+    "row_unit": "one row per independent base case: the median of its quotes",
+    "serving": "never served as a model; only the published table is read at claim time",
+    "target": "ln(amount)",
+    "train_rows": 1233,
+    "validation_rows": 330
+  },
+  "members_ref": "members.csv",
+  "method": "lightgbm_quantile",
+  "metrics_ref": "metrics.json",
+  "min_independent_base_cases": 8,
+  "min_independent_support": 8,
+  "nominal_coverage": 0.9,
+  "nominal_coverage_text": "0.90",
+  "notice": "Synthetic reference prices from a documented generator. They test range logic, calibration and withholding only; they do not establish real repair-price accuracy, market drift or fraud. An interval exceedance is an unusual synthetic price, not proof of an incorrect price.",
+  "partition_hashes": {
+    "calibration": "44e858d624b2076e9f3b082a5e004234af0b76987dc8033c59f4198232380713",
+    "test": "78c3069d3d1a573a911109857e2ed328605c149708018766f874d05d448a167d",
+    "train": "d412d2a381e33a294f550e6daac79403d7ecf123caae6a85ff2174c704967add",
+    "validation": "a9f4979e8e2e62c52a1e618e71f3023819b26b6b654fe3a0b8c4cecc48223361"
+  },
+  "percentile_definition": "linear",
+  "quantiles": [
+    0.05,
+    0.95
+  ],
+  "release_status": "candidate",
+  "schema_version": "0.2.0",
+  "source": {
+    "generator_ref": "generator.json",
+    "generator_version": "gen-2026.09.1",
+    "kind": "synthetic",
+    "records_sha256": "f8066104a6b5c3618cc30e211cec06d2cd78e8f2282170f875c5b4f650b9d25d",
+    "seed": 20260924
+  },
+  "split_config_hash": "be65d2288635d29d94276cb0229e5a4012b7c80bea7b39655f38b09f4069b190",
+  "split_version": "split-2026.09.1",
+  "splits": {
+    "calibration_ref": {
+      "ref": "splits.json#partitions.calibration",
+      "sha256": "44e858d624b2076e9f3b082a5e004234af0b76987dc8033c59f4198232380713"
+    },
+    "test_ref": {
+      "ref": "test_reservation.json",
+      "sha256": "78c3069d3d1a573a911109857e2ed328605c149708018766f874d05d448a167d"
+    },
+    "train_ref": {
+      "ref": "splits.json#partitions.train",
+      "sha256": "d412d2a381e33a294f550e6daac79403d7ecf123caae6a85ff2174c704967add"
+    },
+    "validation_ref": {
+      "ref": "splits.json#partitions.validation",
+      "sha256": "a9f4979e8e2e62c52a1e618e71f3023819b26b6b654fe3a0b8c4cecc48223361"
+    }
+  },
+  "status": "published",
+  "support_selection": {
+    "agrees_with_sweep": true,
+    "frozen_at": "cost-table-config-2026.10.2",
+    "frozen_in_config": true,
+    "selected_on": "validation",
+    "sweep_ref": "support_sweep.json",
+    "sweep_selected": 8,
+    "validation_metric": "validation coverage closest to nominal; ties go to the larger threshold"
+  },
+  "supported_key_count": 85,
+  "synthetic": true,
+  "table_version": "ct-20260922-76c1a65a",
+  "taxonomy_version": "cost-basis-1.0.0+operations-1.0.0+parts-1.0.0+vehicle-classes-0.1.0",
+  "taxonomy_versions": {
+    "cost_basis": "cost-basis-1.0.0",
+    "operations": "operations-1.0.0",
+    "parts": "parts-1.0.0",
+    "vehicle_classes": "vehicle-classes-0.1.0"
+  },
+  "validation_results": {
+    "by_support_group": [
+      {
+        "above": 7,
+        "below": 10,
+        "coverage": 0.9158,
+        "covered": 185,
+        "evaluated_records": 202,
+        "exceedance_rate": 0.0842,
+        "group": "8-11"
+      },
+      {
+        "above": 36,
+        "below": 19,
+        "coverage": 0.8718,
+        "covered": 374,
+        "evaluated_records": 429,
+        "exceedance_rate": 0.1282,
+        "group": "12-15"
+      },
+      {
+        "above": 14,
+        "below": 8,
+        "coverage": 0.9022,
+        "covered": 203,
+        "evaluated_records": 225,
+        "exceedance_rate": 0.0978,
+        "group": "16-19"
+      },
+      {
+        "above": 6,
+        "below": 0,
+        "coverage": 0.7692,
+        "covered": 20,
+        "evaluated_records": 26,
+        "exceedance_rate": 0.2308,
+        "group": "20+"
+      }
+    ],
+    "coverage": 0.8866,
+    "evaluated_records": 882,
+    "mean_width": "243.72"
+  },
+  "withheld_by_reason": {
+    "insufficient_support": 37,
+    "no_records": 6,
+    "unsupported_combination": 88
+  },
+  "withheld_key_count": 37
+}

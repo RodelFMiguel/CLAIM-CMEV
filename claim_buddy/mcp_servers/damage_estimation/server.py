@@ -14,7 +14,7 @@ Run from the claim_buddy directory, in the server's own environment:
     .venv-damage/bin/python -m mcp_servers.damage_estimation.server
 
 Settings (environment variables, all optional):
-  CLAIM_BUDDY_PHOTO_ROOT      photos must be inside this folder (default data/photos)
+  CLAIM_BUDDY_PHOTO_ROOT      photos must be inside this folder (default: see defaults.py)
   CLAIM_BUDDY_COST_TABLES     M7 table registry (default artifacts/cost_tables)
   CLAIM_BUDDY_CLAIMS_POLICY   policy rules (default policies/claims_handler_policy.yaml)
   CMEV_MODEL_REGISTRY_PATH    CLAIM-CMEV model registry (default ~/CLAIM-CMEV/artifacts/models)
@@ -29,6 +29,8 @@ import os
 import re
 import threading
 from pathlib import Path
+
+import defaults
 
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
@@ -58,7 +60,7 @@ class Estimator:
     """Loads the cost table and policy at start, and the models on first use."""
 
     def __init__(self) -> None:
-        self.photo_root = _setting("CLAIM_BUDDY_PHOTO_ROOT", BUDDY_ROOT / "data" / "photos").resolve()
+        self.photo_root = defaults.photo_root().resolve()
         tables = _setting("CLAIM_BUDDY_COST_TABLES", BUDDY_ROOT / "artifacts" / "cost_tables")
         version = active_table_version(tables)
         if not version:

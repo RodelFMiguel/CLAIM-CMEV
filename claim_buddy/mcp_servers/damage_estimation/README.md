@@ -12,19 +12,17 @@ The server reports facts and flags. It never routes the claim, makes the offer o
 
 ## Set up (once)
 
-From the `claim_buddy` folder:
+From the `claim_buddy` folder, `scripts/setup.sh` builds `.venv-damage` from this folder's
+`requirements.txt` and points it at the CLAIM-CMEV code next to `claim_buddy` (or `CLAIM_CMEV_ROOT`)
+with a `.pth` file. The synthetic cost table is committed in `artifacts/cost_tables`. To rebuild it
+from CLAIM-CMEV's synthetic claims data:
 
 ```sh
-uv venv .venv-damage -p 3.12
-uv pip install --python .venv-damage/bin/python -r mcp_servers/damage_estimation/requirements.txt
-echo "$HOME/CLAIM-CMEV/src" > .venv-damage/lib/python3.12/site-packages/claim_cmev_src.pth
-
-# Build the synthetic cost table into this project (CLAIM-CMEV itself is not changed)
-cd ~/CLAIM-CMEV && runtime/dev-venv/bin/python -m claim_cmev.costs.reference.build \
+cd <CLAIM-CMEV> && runtime/dev-venv/bin/python -m claim_cmev.costs.reference.build \
   --seed 20260924 --out <path to>/claim_buddy/artifacts/cost_tables --promote
 ```
 
-The server has its own environment because it needs torch and the CLAIM-CMEV SegFormer checkpoints. Those checkpoints only load under transformers 5.x, which `requirements.txt` pins. The `.pth` line imports CLAIM-CMEV's code without installing it. The models load from `~/CLAIM-CMEV/artifacts/models` unless `CMEV_MODEL_REGISTRY_PATH` says otherwise.
+The server has its own environment because it needs torch and the CLAIM-CMEV SegFormer checkpoints. Those checkpoints only load under transformers 5.x, which `requirements.txt` pins. The `.pth` line imports CLAIM-CMEV's code without installing it. The models load from the CLAIM-CMEV checkout's `artifacts/models` unless `CMEV_MODEL_REGISTRY_PATH` says otherwise; they are not in git and must be copied there.
 
 ## Run
 

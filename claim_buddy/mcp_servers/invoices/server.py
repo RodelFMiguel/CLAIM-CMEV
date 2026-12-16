@@ -26,6 +26,8 @@ import json
 import os
 from functools import cache
 from pathlib import Path
+
+import defaults
 from typing import Any
 
 from fastmcp import FastMCP
@@ -85,7 +87,7 @@ class InvoiceStore:
 
 def read_image(path: str) -> dict[str, Any]:
     """Draft invoice JSON from a photo with Ollama qwen2.5vl. The draft is never treated as submitted."""
-    root = Path(os.getenv("CLAIM_BUDDY_PHOTO_ROOT", BUDDY_ROOT / "data" / "photos")).expanduser()
+    root = defaults.photo_root()
     target = (root / require(path, "path", 300)).resolve()
     if root.resolve() not in target.parents or target.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
         raise InputError("path must be a JPEG or PNG inside the photo folder")

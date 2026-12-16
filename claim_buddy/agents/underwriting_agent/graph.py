@@ -17,6 +17,8 @@ import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import defaults
 from typing import Annotated, Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -55,13 +57,13 @@ class UnderwritingServices:
 
 def default_underwriting_services() -> UnderwritingServices:
     md = BUDDY_ROOT / "policies" / "underwriting_rules.md"
-    mode = os.getenv("CLAIM_BUDDY_POLICY_RETRIEVER", "chroma")
+    mode = defaults.retriever_mode()
     persist = Path(os.getenv("CLAIM_BUDDY_CHROMA_DIR", BUDDY_ROOT / "data" / "chroma_claims_policy"))
     return UnderwritingServices(
         rules=load_underwriting_rules(BUDDY_ROOT / "policies" / "underwriting_rules.yaml"),
         retriever=SafeRetriever(lambda: make_retriever(md, mode, persist, collection="underwriting_rules"), mode),
         policy_admin=McpPolicyService(os.getenv("POLICY_MCP_URL", "http://127.0.0.1:8202/mcp")),
-        llm=_ollama() if os.getenv("CLAIM_BUDDY_LLM", "ollama") == "ollama" else None,
+        llm=_ollama() if defaults.llm_mode() == "ollama" else None,
     )
 
 

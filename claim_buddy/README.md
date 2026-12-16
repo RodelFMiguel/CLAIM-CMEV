@@ -31,24 +31,48 @@ not answer, or the evidence is incomplete, the claim goes to a person.
 
 ## Run it
 
-Two Python environments, both under `claim_buddy/`: `.venv-damage` for the damage server (torch and
-CLAIM-CMEV) and `.venv` for everything else (`requirements.txt` here, which includes the course's
-pinned packages in `requirements-course.txt`). See the damage server's README to build `.venv-damage`.
+### On a new machine
+
+You need Python 3.12 ([python.org](https://www.python.org/downloads/) installer, or
+`brew install python@3.12`) and git. Clone CLAIM-CMEV and switch to this branch; Claim Buddy uses
+the CLAIM-CMEV code next to it:
 
 ```sh
-cd claim_buddy
+git clone git@github.com:RodelFMiguel/CLAIM-CMEV.git
+cd CLAIM-CMEV && git checkout claim-buddy && cd claim_buddy
+scripts/setup.sh              # builds .venv and .venv-damage, then lists anything still missing
+```
+
+Three things are not in git, so the check will list them until you add them:
+
+| What | Where it goes | Why it is not in git |
+|---|---|---|
+| CLAIM-CMEV part and damage models, about 284 MB: `artifacts/models/parts` and `artifacts/models/damage-cardd` | the same folders in your CLAIM-CMEV clone | Too large; CLAIM-CMEV keeps models out of git. Copy them from a machine that has them (AirDrop, USB). |
+| Damage photos | `data/raw/CarDD_release/CarDD_COCO/test2017` in the CLAIM-CMEV clone, or any folder set as `CLAIM_BUDDY_PHOTO_ROOT` | CarDD is licensed by its publisher. Your own photos work too. |
+| Ollama (optional) | [ollama.com](https://ollama.com), then `ollama pull nomic-embed-text` and `ollama pull llama3.1:8b` | Needed only for RAG generation and message rewording. |
+
+Run `scripts/setup.sh --check` after adding them. The synthetic cost table is in git.
+`scripts/setup.sh --skip-damage` sets up everything except the damage estimator.
+
+### Start and stop
+
+```sh
 scripts/start_all.sh          # all nine processes; logs in data/logs/
 open http://127.0.0.1:8400/   # report a claim, play policyholder, workshops and finance officer
 scripts/stop_all.sh
 scripts/reset_demo_data.sh    # optional: fresh synthetic data on the next start
 ```
 
-The start script uses CarDD test photos from `~/CLAIM-CMEV/data/raw/CarDD_release/CarDD_COCO/test2017`
-(override with `CLAIM_BUDDY_PHOTO_ROOT`); `000023.jpg` with `000015.jpg` gives a complete estimate for
-a sedan. Without Ollama it runs with `CLAIM_BUDDY_POLICY_RETRIEVER=lookup` and `CLAIM_BUDDY_LLM=none`
-(the script's defaults). With Ollama (`nomic-embed-text`, `llama3.1:8b`, `qwen2.5vl:7b`) set them to
-`chroma` and `ollama`. Set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` to trace the graphs as in
-module 5.
+If the models or the damage environment are missing, `start_all.sh` starts everything else and says
+so; claims then stop at the estimate and go to a person. Photos default to CarDD test photos in the
+CLAIM-CMEV clone (`000023.jpg` with `000015.jpg` gives a complete estimate for a sedan). Ollama is
+used only if it is running: then policy search, RAG explanations and message rewording are on;
+otherwise policy sections are fetched by number and messages use templates. The start script says
+which. The defaults are in [defaults.py](defaults.py); any of them can be overridden in the environment. Set `LANGSMITH_TRACING=true` and
+`LANGSMITH_API_KEY` to trace the graphs as in module 5.
+
+On a MacBook Air the damage estimator runs on the CPU, about a second per photo. All nine processes
+need a few GB of memory; Ollama's `llama3.1:8b` needs about 8 GB more, so use it on a 16 GB machine.
 
 In the desk, try:
 

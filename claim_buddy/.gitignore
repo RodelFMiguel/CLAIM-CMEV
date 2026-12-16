@@ -5,7 +5,8 @@ __pycache__/
 .pytest_cache/
 data/*
 !data/README.md
-artifacts/
+artifacts/*
+!artifacts/cost_tables/
 evals/results/
 .env
 .DS_Store

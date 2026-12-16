@@ -21,6 +21,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import defaults
 from typing import Any, Protocol
 
 from .messages import MessageWriter
@@ -284,14 +286,14 @@ def default_services() -> Services:
     from agents.clients import A2AFinance, McpNotifier, McpWorkshopNetwork, url
 
     policy_dir = BUDDY_ROOT / "policies"
-    mode = os.getenv("CLAIM_BUDDY_POLICY_RETRIEVER", "chroma")
+    mode = defaults.retriever_mode()
     persist = _path("CLAIM_BUDDY_CHROMA_DIR", BUDDY_ROOT / "data" / "chroma_claims_policy")
     outbox = os.getenv("CLAIM_BUDDY_OUTBOX")
     stand_ins = os.getenv("CLAIM_BUDDY_STAND_INS", "").split(",")   # e.g. "workshops,notifications,finance"
     return Services(
         policy=load_claims_policy(policy_dir / "claims_handler_policy.yaml"),
         retriever=SafeRetriever(lambda: make_retriever(policy_dir / "claims_handler_policy.md", mode, persist), mode),
-        writer=MessageWriter(use_llm=os.getenv("CLAIM_BUDDY_LLM", "ollama") == "ollama"),
+        writer=MessageWriter(use_llm=defaults.llm_mode() == "ollama"),
         damage=McpDamageService(url("damage")),
         policy_admin=McpPolicyService(url("policy")),
         underwriting=(UnavailableUnderwriting() if os.getenv("CLAIM_BUDDY_UNDERWRITING", "a2a") == "none"
@@ -300,5 +302,5 @@ def default_services() -> Services:
         notifier=(OutboxNotifier(_path("CLAIM_BUDDY_OUTBOX", Path(outbox)) if outbox else None)
                   if "notifications" in stand_ins else McpNotifier()),
         finance=OutboxFinance() if "finance" in stand_ins else A2AFinance(),
-        photo_root=_path("CLAIM_BUDDY_PHOTO_ROOT", BUDDY_ROOT / "data" / "photos"),
+        photo_root=defaults.photo_root(),
     )

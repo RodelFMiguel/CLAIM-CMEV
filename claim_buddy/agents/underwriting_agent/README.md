@@ -68,11 +68,11 @@ Conditions carry an `owner`. Finance must meet `hold_until_premium_paid` and
 
 ```sh
 .venv/bin/python -m mcp_servers.policy_admin.server &                # port 8202, needed for facts
-CLAIM_BUDDY_POLICY_RETRIEVER=lookup CLAIM_BUDDY_LLM=none \
-  .venv/bin/python -m agents.underwriting_agent.a2a_server            # http://127.0.0.1:8301/
+.venv/bin/python -m agents.underwriting_agent.a2a_server              # http://127.0.0.1:8301/
 ```
 
-The Agent Card is at `http://127.0.0.1:8301/.well-known/agent-card.json`. The Claim Agent finds it
+It uses Ollama for policy search and the RAG explanation when Ollama is running, and the lookup
+retriever with the template note otherwise ([defaults.py](../../defaults.py)). The Agent Card is at `http://127.0.0.1:8301/.well-known/agent-card.json`. The Claim Agent finds it
 through `UNDERWRITING_A2A_URL` (default `http://127.0.0.1:8301`). Set `CLAIM_BUDDY_UNDERWRITING=none`
 on the Claim Agent to switch underwriting off, which sends every referral to a person.
 

@@ -1,0 +1,1344 @@
+{
+  "calibration_ref": "calibration.json",
+  "final_test": {
+    "available_range_rate": {
+      "keys": {
+        "eligible": 128,
+        "grid": 216,
+        "rate_of_eligible": 0.6641,
+        "supported": 85
+      },
+      "test_records": {
+        "rate": 0.8795,
+        "total": 1361,
+        "with_range": 1197
+      }
+    },
+    "by_support_group": [
+      {
+        "above": 15,
+        "below": 17,
+        "coverage": 0.8783,
+        "covered": 231,
+        "evaluated_records": 263,
+        "exceedance_rate": 0.1217,
+        "group": "8-11"
+      },
+      {
+        "above": 32,
+        "below": 42,
+        "coverage": 0.8733,
+        "covered": 510,
+        "evaluated_records": 584,
+        "exceedance_rate": 0.1267,
+        "group": "12-15"
+      },
+      {
+        "above": 12,
+        "below": 18,
+        "coverage": 0.908,
+        "covered": 296,
+        "evaluated_records": 326,
+        "exceedance_rate": 0.092,
+        "group": "16-19"
+      },
+      {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.9583,
+        "covered": 23,
+        "evaluated_records": 24,
+        "exceedance_rate": 0.0417,
+        "group": "20+"
+      }
+    ],
+    "coverage": {
+      "above": 60,
+      "below": 77,
+      "coverage": 0.8855,
+      "covered": 1060,
+      "evaluated_base_cases": 409,
+      "evaluated_keys": 85,
+      "evaluated_records": 1197,
+      "exceedance_rate": 0.1145
+    },
+    "evaluated_once": true,
+    "interpretation": "An exceedance is an unusual synthetic price, not proof of an incorrect price or fraud. Ordinary-price exceedance here is not the injected-anomaly experiment.",
+    "nominal_coverage": "0.90",
+    "partition": "test",
+    "synthetic": true,
+    "target_coverage_band": [
+      "0.85",
+      "0.95"
+    ],
+    "target_status": "met",
+    "test_membership_sha256": "78c3069d3d1a573a911109857e2ed328605c149708018766f874d05d448a167d",
+    "width": {
+      "mean_width": "243.72",
+      "median_width": "189.33",
+      "zero_width_keys": 0
+    },
+    "width_by_key": {
+      "back-bumper/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "282.20",
+        "upper": "460.25",
+        "width": "178.05"
+      },
+      "back-bumper/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 17,
+        "lower": "327.97",
+        "upper": "501.18",
+        "width": "173.21"
+      },
+      "back-bumper/repair/hatchback_small/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "184.99",
+        "upper": "287.10",
+        "width": "102.11"
+      },
+      "back-bumper/repair/sedan_standard/SGD": {
+        "independent_base_case_count": 16,
+        "lower": "212.42",
+        "upper": "342.54",
+        "width": "130.12"
+      },
+      "back-bumper/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 17,
+        "lower": "255.52",
+        "upper": "392.30",
+        "width": "136.78"
+      },
+      "back-bumper/repair/van_commercial/SGD": {
+        "independent_base_case_count": 17,
+        "lower": "262.90",
+        "upper": "399.47",
+        "width": "136.57"
+      },
+      "back-bumper/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 13,
+        "lower": "540.02",
+        "upper": "751.33",
+        "width": "211.31"
+      },
+      "back-bumper/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "655.11",
+        "upper": "1096.36",
+        "width": "441.25"
+      },
+      "back-door/paint/hatchback_small/SGD": {
+        "independent_base_case_count": 19,
+        "lower": "284.42",
+        "upper": "417.77",
+        "width": "133.35"
+      },
+      "back-door/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "416.28",
+        "upper": "615.73",
+        "width": "199.45"
+      },
+      "back-door/repair/hatchback_small/SGD": {
+        "independent_base_case_count": 18,
+        "lower": "236.58",
+        "upper": "342.10",
+        "width": "105.52"
+      },
+      "back-door/repair/sedan_standard/SGD": {
+        "independent_base_case_count": 18,
+        "lower": "275.09",
+        "upper": "447.80",
+        "width": "172.71"
+      },
+      "back-door/repair/van_commercial/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "351.92",
+        "upper": "544.54",
+        "width": "192.62"
+      },
+      "back-door/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "1009.32",
+        "upper": "1614.89",
+        "width": "605.57"
+      },
+      "back-windshield/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 13,
+        "lower": "365.18",
+        "upper": "582.11",
+        "width": "216.93"
+      },
+      "back-windshield/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "467.91",
+        "upper": "791.33",
+        "width": "323.42"
+      },
+      "fender/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "260.19",
+        "upper": "414.46",
+        "width": "154.27"
+      },
+      "fender/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "299.71",
+        "upper": "428.68",
+        "width": "128.97"
+      },
+      "fender/paint/van_commercial/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "327.20",
+        "upper": "504.96",
+        "width": "177.76"
+      },
+      "fender/repair/hatchback_small/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "183.97",
+        "upper": "281.97",
+        "width": "98.00"
+      },
+      "fender/repair/sedan_standard/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "220.20",
+        "upper": "334.04",
+        "width": "113.84"
+      },
+      "fender/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "249.53",
+        "upper": "392.89",
+        "width": "143.36"
+      },
+      "fender/repair/van_commercial/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "257.17",
+        "upper": "418.17",
+        "width": "161.00"
+      },
+      "fender/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 18,
+        "lower": "299.27",
+        "upper": "516.75",
+        "width": "217.48"
+      },
+      "fender/replace/sedan_standard/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "345.73",
+        "upper": "663.30",
+        "width": "317.57"
+      },
+      "fender/replace/van_commercial/SGD": {
+        "independent_base_case_count": 11,
+        "lower": "406.15",
+        "upper": "857.46",
+        "width": "451.31"
+      },
+      "front-bumper/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "306.16",
+        "upper": "476.77",
+        "width": "170.61"
+      },
+      "front-bumper/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 11,
+        "lower": "356.24",
+        "upper": "621.91",
+        "width": "265.67"
+      },
+      "front-bumper/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "278.32",
+        "upper": "456.84",
+        "width": "178.52"
+      },
+      "front-bumper/repair/van_commercial/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "285.71",
+        "upper": "473.31",
+        "width": "187.60"
+      },
+      "front-bumper/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 19,
+        "lower": "734.56",
+        "upper": "1184.79",
+        "width": "450.23"
+      },
+      "front-door/paint/hatchback_small/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "279.99",
+        "upper": "463.93",
+        "width": "183.94"
+      },
+      "front-door/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "419.91",
+        "upper": "624.07",
+        "width": "204.16"
+      },
+      "front-door/paint/van_commercial/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "444.22",
+        "upper": "771.07",
+        "width": "326.85"
+      },
+      "front-door/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "343.95",
+        "upper": "542.18",
+        "width": "198.23"
+      },
+      "front-door/repair/van_commercial/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "349.31",
+        "upper": "589.57",
+        "width": "240.26"
+      },
+      "front-door/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 17,
+        "lower": "1028.31",
+        "upper": "1655.76",
+        "width": "627.45"
+      },
+      "front-door/replace/van_commercial/SGD": {
+        "independent_base_case_count": 20,
+        "lower": "1157.25",
+        "upper": "1822.77",
+        "width": "665.52"
+      },
+      "grille/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "247.40",
+        "upper": "399.77",
+        "width": "152.37"
+      },
+      "grille/replace/van_commercial/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "256.45",
+        "upper": "433.24",
+        "width": "176.79"
+      },
+      "headlight/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "383.64",
+        "upper": "558.98",
+        "width": "175.34"
+      },
+      "headlight/replace/sedan_standard/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "492.30",
+        "upper": "681.48",
+        "width": "189.18"
+      },
+      "headlight/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "553.78",
+        "upper": "779.66",
+        "width": "225.88"
+      },
+      "headlight/replace/van_commercial/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "574.17",
+        "upper": "870.16",
+        "width": "295.99"
+      },
+      "hood/paint/hatchback_small/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "300.47",
+        "upper": "469.04",
+        "width": "168.57"
+      },
+      "hood/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "376.87",
+        "upper": "597.32",
+        "width": "220.45"
+      },
+      "hood/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "460.65",
+        "upper": "728.36",
+        "width": "267.71"
+      },
+      "hood/paint/van_commercial/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "485.37",
+        "upper": "759.71",
+        "width": "274.34"
+      },
+      "hood/repair/hatchback_small/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "208.11",
+        "upper": "339.37",
+        "width": "131.26"
+      },
+      "hood/repair/sedan_standard/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "266.71",
+        "upper": "388.73",
+        "width": "122.02"
+      },
+      "hood/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "334.22",
+        "upper": "461.02",
+        "width": "126.80"
+      },
+      "hood/repair/van_commercial/SGD": {
+        "independent_base_case_count": 19,
+        "lower": "328.00",
+        "upper": "493.78",
+        "width": "165.78"
+      },
+      "hood/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "654.62",
+        "upper": "961.32",
+        "width": "306.70"
+      },
+      "hood/replace/sedan_standard/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "747.69",
+        "upper": "1122.20",
+        "width": "374.51"
+      },
+      "hood/replace/van_commercial/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "926.79",
+        "upper": "1462.12",
+        "width": "535.33"
+      },
+      "mirror/paint/hatchback_small/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "103.23",
+        "upper": "239.22",
+        "width": "135.99"
+      },
+      "mirror/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "121.10",
+        "upper": "202.46",
+        "width": "81.36"
+      },
+      "mirror/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "131.15",
+        "upper": "239.22",
+        "width": "108.07"
+      },
+      "mirror/paint/van_commercial/SGD": {
+        "independent_base_case_count": 13,
+        "lower": "144.02",
+        "upper": "257.05",
+        "width": "113.03"
+      },
+      "mirror/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "180.33",
+        "upper": "404.72",
+        "width": "224.39"
+      },
+      "mirror/replace/van_commercial/SGD": {
+        "independent_base_case_count": 18,
+        "lower": "269.82",
+        "upper": "413.01",
+        "width": "143.19"
+      },
+      "quarter-panel/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "345.70",
+        "upper": "489.14",
+        "width": "143.44"
+      },
+      "quarter-panel/paint/suv_crossover/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "392.93",
+        "upper": "629.94",
+        "width": "237.01"
+      },
+      "quarter-panel/paint/van_commercial/SGD": {
+        "independent_base_case_count": 18,
+        "lower": "421.28",
+        "upper": "681.87",
+        "width": "260.59"
+      },
+      "quarter-panel/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 16,
+        "lower": "350.27",
+        "upper": "582.57",
+        "width": "232.30"
+      },
+      "quarter-panel/repair/van_commercial/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "357.08",
+        "upper": "635.47",
+        "width": "278.39"
+      },
+      "quarter-panel/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "911.01",
+        "upper": "1534.42",
+        "width": "623.41"
+      },
+      "quarter-panel/replace/van_commercial/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "1183.37",
+        "upper": "2194.84",
+        "width": "1011.47"
+      },
+      "tail-light/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 14,
+        "lower": "237.24",
+        "upper": "467.41",
+        "width": "230.17"
+      },
+      "tail-light/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 13,
+        "lower": "294.00",
+        "upper": "488.86",
+        "width": "194.86"
+      },
+      "tail-light/replace/van_commercial/SGD": {
+        "independent_base_case_count": 10,
+        "lower": "339.08",
+        "upper": "553.37",
+        "width": "214.29"
+      },
+      "trunk/paint/hatchback_small/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "260.49",
+        "upper": "449.82",
+        "width": "189.33"
+      },
+      "trunk/paint/sedan_standard/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "312.58",
+        "upper": "513.11",
+        "width": "200.53"
+      },
+      "trunk/repair/hatchback_small/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "191.17",
+        "upper": "335.34",
+        "width": "144.17"
+      },
+      "trunk/repair/sedan_standard/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "231.15",
+        "upper": "377.43",
+        "width": "146.28"
+      },
+      "trunk/repair/suv_crossover/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "275.11",
+        "upper": "432.85",
+        "width": "157.74"
+      },
+      "trunk/repair/van_commercial/SGD": {
+        "independent_base_case_count": 15,
+        "lower": "284.45",
+        "upper": "452.55",
+        "width": "168.10"
+      },
+      "trunk/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 12,
+        "lower": "744.94",
+        "upper": "1218.14",
+        "width": "473.20"
+      },
+      "trunk/replace/van_commercial/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "783.35",
+        "upper": "1363.03",
+        "width": "579.68"
+      },
+      "windshield/repair/hatchback_small/SGD": {
+        "independent_base_case_count": 19,
+        "lower": "81.42",
+        "upper": "170.17",
+        "width": "88.75"
+      },
+      "windshield/repair/sedan_standard/SGD": {
+        "independent_base_case_count": 13,
+        "lower": "93.34",
+        "upper": "152.48",
+        "width": "59.14"
+      },
+      "windshield/repair/van_commercial/SGD": {
+        "independent_base_case_count": 18,
+        "lower": "117.36",
+        "upper": "222.25",
+        "width": "104.89"
+      },
+      "windshield/replace/hatchback_small/SGD": {
+        "independent_base_case_count": 20,
+        "lower": "491.60",
+        "upper": "811.88",
+        "width": "320.28"
+      },
+      "windshield/replace/suv_crossover/SGD": {
+        "independent_base_case_count": 9,
+        "lower": "720.57",
+        "upper": "1124.72",
+        "width": "404.15"
+      },
+      "windshield/replace/van_commercial/SGD": {
+        "independent_base_case_count": 8,
+        "lower": "768.50",
+        "upper": "1185.73",
+        "width": "417.23"
+      }
+    },
+    "withheld_keys_by_reason": {
+      "insufficient_support": 37,
+      "no_records": 6,
+      "unsupported_combination": 88
+    }
+  },
+  "learned_comparator": {
+    "method": "lightgbm_quantile",
+    "note": "this table is the learned method; the empirical method remains the contingency fallback",
+    "report_ref": "model.json",
+    "status": "run"
+  },
+  "notice": "Synthetic reference prices from a documented generator. They test range logic, calibration and withholding only; they do not establish real repair-price accuracy, market drift or fraud. An interval exceedance is an unusual synthetic price, not proof of an incorrect price.",
+  "support_sweep_ref": "support_sweep.json",
+  "table_version": "ct-20260922-76c1a65a",
+  "validation": {
+    "above": 63,
+    "available_range_rate_records": 0.8945,
+    "below": 37,
+    "by_key": {
+      "back-bumper/paint/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 10,
+        "evaluated_records": 10,
+        "exceedance_rate": 0.0
+      },
+      "back-bumper/paint/suv_crossover/SGD": {
+        "above": 4,
+        "below": 0,
+        "coverage": 0.7333,
+        "covered": 11,
+        "evaluated_records": 15,
+        "exceedance_rate": 0.2667
+      },
+      "back-bumper/repair/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "back-bumper/repair/sedan_standard/SGD": {
+        "above": 0,
+        "below": 1,
+        "coverage": 0.9231,
+        "covered": 12,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.0769
+      },
+      "back-bumper/repair/suv_crossover/SGD": {
+        "above": 1,
+        "below": 1,
+        "coverage": 0.875,
+        "covered": 14,
+        "evaluated_records": 16,
+        "exceedance_rate": 0.125
+      },
+      "back-bumper/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 8,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.0
+      },
+      "back-bumper/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 4,
+        "coverage": 0.6,
+        "covered": 6,
+        "evaluated_records": 10,
+        "exceedance_rate": 0.4
+      },
+      "back-bumper/replace/suv_crossover/SGD": {
+        "above": 0,
+        "below": 1,
+        "coverage": 0.8333,
+        "covered": 5,
+        "evaluated_records": 6,
+        "exceedance_rate": 0.1667
+      },
+      "back-door/paint/hatchback_small/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.9333,
+        "covered": 14,
+        "evaluated_records": 15,
+        "exceedance_rate": 0.0667
+      },
+      "back-door/paint/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 9,
+        "evaluated_records": 9,
+        "exceedance_rate": 0.0
+      },
+      "back-door/repair/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 11,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.0
+      },
+      "back-door/repair/sedan_standard/SGD": {
+        "above": 0,
+        "below": 4,
+        "coverage": 0.8095,
+        "covered": 17,
+        "evaluated_records": 21,
+        "exceedance_rate": 0.1905
+      },
+      "back-door/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 4,
+        "evaluated_records": 4,
+        "exceedance_rate": 0.0
+      },
+      "back-door/replace/suv_crossover/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.9444,
+        "covered": 17,
+        "evaluated_records": 18,
+        "exceedance_rate": 0.0556
+      },
+      "back-windshield/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 2,
+        "coverage": 0.8182,
+        "covered": 9,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.1818
+      },
+      "back-windshield/replace/suv_crossover/SGD": {
+        "above": 0,
+        "below": 3,
+        "coverage": 0.7692,
+        "covered": 10,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.2308
+      },
+      "fender/paint/sedan_standard/SGD": {
+        "above": 3,
+        "below": 0,
+        "coverage": 0.7,
+        "covered": 7,
+        "evaluated_records": 10,
+        "exceedance_rate": 0.3
+      },
+      "fender/paint/suv_crossover/SGD": {
+        "above": 2,
+        "below": 0,
+        "coverage": 0.5,
+        "covered": 2,
+        "evaluated_records": 4,
+        "exceedance_rate": 0.5
+      },
+      "fender/paint/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 11,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.0
+      },
+      "fender/repair/hatchback_small/SGD": {
+        "above": 0,
+        "below": 2,
+        "coverage": 0.75,
+        "covered": 6,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.25
+      },
+      "fender/repair/sedan_standard/SGD": {
+        "above": 3,
+        "below": 0,
+        "coverage": 0.7692,
+        "covered": 10,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.2308
+      },
+      "fender/repair/suv_crossover/SGD": {
+        "above": 0,
+        "below": 3,
+        "coverage": 0.75,
+        "covered": 9,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.25
+      },
+      "fender/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 1,
+        "coverage": 0.9231,
+        "covered": 12,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.0769
+      },
+      "fender/replace/hatchback_small/SGD": {
+        "above": 2,
+        "below": 0,
+        "coverage": 0.9091,
+        "covered": 20,
+        "evaluated_records": 22,
+        "exceedance_rate": 0.0909
+      },
+      "fender/replace/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 6,
+        "evaluated_records": 6,
+        "exceedance_rate": 0.0
+      },
+      "fender/replace/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 5,
+        "evaluated_records": 5,
+        "exceedance_rate": 0.0
+      },
+      "front-bumper/paint/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "front-bumper/paint/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "front-bumper/repair/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 17,
+        "evaluated_records": 17,
+        "exceedance_rate": 0.0
+      },
+      "front-bumper/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 12,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.0
+      },
+      "front-bumper/replace/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 18,
+        "evaluated_records": 18,
+        "exceedance_rate": 0.0
+      },
+      "front-door/paint/hatchback_small/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.8571,
+        "covered": 6,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.1429
+      },
+      "front-door/paint/suv_crossover/SGD": {
+        "above": 5,
+        "below": 0,
+        "coverage": 0.5455,
+        "covered": 6,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.4545
+      },
+      "front-door/paint/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 12,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.0
+      },
+      "front-door/repair/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 8,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.0
+      },
+      "front-door/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 13,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.0
+      },
+      "front-door/replace/suv_crossover/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.8,
+        "covered": 4,
+        "evaluated_records": 5,
+        "exceedance_rate": 0.2
+      },
+      "front-door/replace/van_commercial/SGD": {
+        "above": 3,
+        "below": 0,
+        "coverage": 0.75,
+        "covered": 9,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.25
+      },
+      "grille/replace/suv_crossover/SGD": {
+        "above": 4,
+        "below": 0,
+        "coverage": 0.7778,
+        "covered": 14,
+        "evaluated_records": 18,
+        "exceedance_rate": 0.2222
+      },
+      "grille/replace/van_commercial/SGD": {
+        "above": 5,
+        "below": 0,
+        "coverage": 0.5455,
+        "covered": 6,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.4545
+      },
+      "headlight/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 9,
+        "evaluated_records": 9,
+        "exceedance_rate": 0.0
+      },
+      "headlight/replace/sedan_standard/SGD": {
+        "above": 2,
+        "below": 0,
+        "coverage": 0.7143,
+        "covered": 5,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.2857
+      },
+      "headlight/replace/suv_crossover/SGD": {
+        "above": 2,
+        "below": 1,
+        "coverage": 0.8125,
+        "covered": 13,
+        "evaluated_records": 16,
+        "exceedance_rate": 0.1875
+      },
+      "headlight/replace/van_commercial/SGD": {
+        "above": 2,
+        "below": 0,
+        "coverage": 0.6667,
+        "covered": 4,
+        "evaluated_records": 6,
+        "exceedance_rate": 0.3333
+      },
+      "hood/paint/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 2,
+        "evaluated_records": 2,
+        "exceedance_rate": 0.0
+      },
+      "hood/paint/sedan_standard/SGD": {
+        "above": 0,
+        "below": 1,
+        "coverage": 0.9091,
+        "covered": 10,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.0909
+      },
+      "hood/paint/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 12,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.0
+      },
+      "hood/paint/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "hood/repair/hatchback_small/SGD": {
+        "above": 4,
+        "below": 0,
+        "coverage": 0.5556,
+        "covered": 5,
+        "evaluated_records": 9,
+        "exceedance_rate": 0.4444
+      },
+      "hood/repair/sedan_standard/SGD": {
+        "above": 2,
+        "below": 0,
+        "coverage": 0.7778,
+        "covered": 7,
+        "evaluated_records": 9,
+        "exceedance_rate": 0.2222
+      },
+      "hood/repair/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 6,
+        "evaluated_records": 6,
+        "exceedance_rate": 0.0
+      },
+      "hood/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 20,
+        "evaluated_records": 20,
+        "exceedance_rate": 0.0
+      },
+      "hood/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "hood/replace/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 6,
+        "evaluated_records": 6,
+        "exceedance_rate": 0.0
+      },
+      "hood/replace/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 8,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.0
+      },
+      "mirror/paint/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 10,
+        "evaluated_records": 10,
+        "exceedance_rate": 0.0
+      },
+      "mirror/paint/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 12,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.0
+      },
+      "mirror/paint/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 9,
+        "evaluated_records": 9,
+        "exceedance_rate": 0.0
+      },
+      "mirror/paint/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 9,
+        "evaluated_records": 9,
+        "exceedance_rate": 0.0
+      },
+      "mirror/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 11,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.0
+      },
+      "mirror/replace/van_commercial/SGD": {
+        "above": 5,
+        "below": 0,
+        "coverage": 0.6875,
+        "covered": 11,
+        "evaluated_records": 16,
+        "exceedance_rate": 0.3125
+      },
+      "quarter-panel/paint/sedan_standard/SGD": {
+        "above": 0,
+        "below": 3,
+        "coverage": 0.7273,
+        "covered": 8,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.2727
+      },
+      "quarter-panel/paint/suv_crossover/SGD": {
+        "above": 1,
+        "below": 3,
+        "coverage": 0.6923,
+        "covered": 9,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.3077
+      },
+      "quarter-panel/paint/van_commercial/SGD": {
+        "above": 0,
+        "below": 1,
+        "coverage": 0.9231,
+        "covered": 12,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.0769
+      },
+      "quarter-panel/repair/suv_crossover/SGD": {
+        "above": 0,
+        "below": 1,
+        "coverage": 0.8571,
+        "covered": 6,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.1429
+      },
+      "quarter-panel/repair/van_commercial/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.9167,
+        "covered": 11,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.0833
+      },
+      "quarter-panel/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 8,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.0
+      },
+      "quarter-panel/replace/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 3,
+        "evaluated_records": 3,
+        "exceedance_rate": 0.0
+      },
+      "tail-light/replace/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 12,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.0
+      },
+      "tail-light/replace/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "tail-light/replace/van_commercial/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.8571,
+        "covered": 6,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.1429
+      },
+      "trunk/paint/hatchback_small/SGD": {
+        "above": 1,
+        "below": 0,
+        "coverage": 0.9231,
+        "covered": 12,
+        "evaluated_records": 13,
+        "exceedance_rate": 0.0769
+      },
+      "trunk/paint/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 5,
+        "evaluated_records": 5,
+        "exceedance_rate": 0.0
+      },
+      "trunk/repair/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "trunk/repair/sedan_standard/SGD": {
+        "above": 0,
+        "below": 2,
+        "coverage": 0.75,
+        "covered": 6,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.25
+      },
+      "trunk/repair/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "trunk/repair/van_commercial/SGD": {
+        "above": 3,
+        "below": 0,
+        "coverage": 0.75,
+        "covered": 9,
+        "evaluated_records": 12,
+        "exceedance_rate": 0.25
+      },
+      "trunk/replace/suv_crossover/SGD": {
+        "above": 0,
+        "below": 3,
+        "coverage": 0.7273,
+        "covered": 8,
+        "evaluated_records": 11,
+        "exceedance_rate": 0.2727
+      },
+      "trunk/replace/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      },
+      "windshield/repair/hatchback_small/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 17,
+        "evaluated_records": 17,
+        "exceedance_rate": 0.0
+      },
+      "windshield/repair/sedan_standard/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 8,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.0
+      },
+      "windshield/repair/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 8,
+        "evaluated_records": 8,
+        "exceedance_rate": 0.0
+      },
+      "windshield/replace/hatchback_small/SGD": {
+        "above": 3,
+        "below": 0,
+        "coverage": 0.7857,
+        "covered": 11,
+        "evaluated_records": 14,
+        "exceedance_rate": 0.2143
+      },
+      "windshield/replace/suv_crossover/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 14,
+        "evaluated_records": 14,
+        "exceedance_rate": 0.0
+      },
+      "windshield/replace/van_commercial/SGD": {
+        "above": 0,
+        "below": 0,
+        "coverage": 1.0,
+        "covered": 7,
+        "evaluated_records": 7,
+        "exceedance_rate": 0.0
+      }
+    },
+    "by_support_group": [
+      {
+        "above": 7,
+        "below": 10,
+        "coverage": 0.9158,
+        "covered": 185,
+        "evaluated_records": 202,
+        "exceedance_rate": 0.0842,
+        "group": "8-11"
+      },
+      {
+        "above": 36,
+        "below": 19,
+        "coverage": 0.8718,
+        "covered": 374,
+        "evaluated_records": 429,
+        "exceedance_rate": 0.1282,
+        "group": "12-15"
+      },
+      {
+        "above": 14,
+        "below": 8,
+        "coverage": 0.9022,
+        "covered": 203,
+        "evaluated_records": 225,
+        "exceedance_rate": 0.0978,
+        "group": "16-19"
+      },
+      {
+        "above": 6,
+        "below": 0,
+        "coverage": 0.7692,
+        "covered": 20,
+        "evaluated_records": 26,
+        "exceedance_rate": 0.2308,
+        "group": "20+"
+      }
+    ],
+    "conformal": "cqr",
+    "coverage": 0.8866,
+    "covered": 782,
+    "evaluated_base_cases": 297,
+    "evaluated_keys": 85,
+    "evaluated_records": 882,
+    "exceedance_rate": 0.1134,
+    "min_independent_support": 8,
+    "partition": "validation",
+    "records_total": 986,
+    "records_without_range": 104
+  }
+}

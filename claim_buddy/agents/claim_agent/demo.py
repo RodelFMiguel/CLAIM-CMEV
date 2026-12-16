@@ -2,8 +2,6 @@
 
 Start the services first (scripts/start_all.sh starts all of them), then from claim_buddy/:
 
-    CLAIM_BUDDY_POLICY_RETRIEVER=lookup CLAIM_BUDDY_LLM=none \\
-    CLAIM_BUDDY_PHOTO_ROOT=~/CLAIM-CMEV/data/raw/cardd/CarDD_release/CarDD_COCO/test2017 \\
     .venv/bin/python -m agents.claim_agent.demo --photos 000023.jpg 000015.jpg
 
 The photo root must be the same folder the damage server was started with.

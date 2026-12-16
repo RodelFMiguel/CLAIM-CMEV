@@ -25,6 +25,8 @@ import os
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+import defaults
 from typing import Annotated, Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -61,7 +63,7 @@ def default_finance_services() -> FinanceServices:
     from agents.clients import McpInvoices, McpNotifier, McpPayments, McpWorkshopNetwork, url
 
     md = BUDDY_ROOT / "policies" / "financial_payment_policy.md"
-    mode = os.getenv("CLAIM_BUDDY_POLICY_RETRIEVER", "chroma")
+    mode = defaults.retriever_mode()
     persist = Path(os.getenv("CLAIM_BUDDY_CHROMA_DIR", BUDDY_ROOT / "data" / "chroma_claims_policy"))
     db = Path(os.getenv("CLAIM_BUDDY_FINANCE_DB", BUDDY_ROOT / "data" / "finance.db"))
     return FinanceServices(

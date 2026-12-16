@@ -1,0 +1,26 @@
+{
+  "active_version": "ct-20260922-76c1a65a",
+  "history": [
+    {
+      "action": "promote",
+      "at": "2026-12-15T17:56:14.628016+00:00",
+      "from": null,
+      "to": "ct-20260922-76c1a65a"
+    }
+  ],
+  "note": "The active version is the default for new assessments only; every assessment keeps the table version it pinned. Tables are synthetic.",
+  "tables": [
+    {
+      "build_id": "build-76c1a65a3a01",
+      "built_at": "2026-12-15T17:56:14.546727+00:00",
+      "calibration_method": "cqr_log_ratio",
+      "content_hash": "76c1a65a3a01de02aaa91f9ca93f05055696e8ae089a582511a569d52d5c9089",
+      "cutoff_date": "2026-06-30",
+      "manifest_sha256": "52c5f12e3d8a9b689352879be98045ebfe22a32c0fdba1deaf338eec796b8fe1",
+      "method": "lightgbm_quantile",
+      "release_status": "candidate",
+      "synthetic": true,
+      "table_version": "ct-20260922-76c1a65a"
+    }
+  ]
+}

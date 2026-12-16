@@ -2,13 +2,19 @@
 # Start every Claim Buddy service in the background, from the claim_buddy folder:
 #   scripts/start_all.sh          then open http://127.0.0.1:8400/
 #   scripts/stop_all.sh           to stop them
-# Logs go to data/logs/<name>.log. Settings come from the environment (see README.md); without
-# Ollama, run with CLAIM_BUDDY_POLICY_RETRIEVER=lookup CLAIM_BUDDY_LLM=none (the defaults below).
+# Logs go to data/logs/<name>.log. Settings come from the environment (see README.md); unset ones
+# take the defaults in defaults.py: Ollama features only if Ollama is running, CarDD photos from CLAIM-CMEV.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export CLAIM_BUDDY_POLICY_RETRIEVER="${CLAIM_BUDDY_POLICY_RETRIEVER:-lookup}"
-export CLAIM_BUDDY_LLM="${CLAIM_BUDDY_LLM:-none}"
-export CLAIM_BUDDY_PHOTO_ROOT="${CLAIM_BUDDY_PHOTO_ROOT:-$HOME/CLAIM-CMEV/data/raw/CarDD_release/CarDD_COCO/test2017}"
+if [[ ! -x .venv/bin/python ]]; then echo "No .venv: run scripts/setup.sh first."; exit 1; fi
+eval "$(.venv/bin/python -c '
+import shlex, defaults as d
+print("CMEV=" + shlex.quote(str(d.cmev_root())))
+for name, value in [("CLAIM_BUDDY_PHOTO_ROOT", d.photo_root()), ("CLAIM_BUDDY_POLICY_RETRIEVER", d.retriever_mode()),
+                    ("CLAIM_BUDDY_LLM", d.llm_mode())]:
+    print(f"export {name}=" + shlex.quote(str(value)))
+' 2>/dev/null)"
+MODELS="${CMEV_MODEL_REGISTRY_PATH:-$CMEV/artifacts/models}"
 export OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false
 mkdir -p data/logs data/pids
 
@@ -27,8 +33,22 @@ start() {   # name, python, module, health URL
   echo "  $name did not answer in 90 s: see data/logs/$name.log"; exit 1
 }
 
-echo "Starting Claim Buddy (photos from $CLAIM_BUDDY_PHOTO_ROOT)"
-start damage        .venv-damage/bin/python mcp_servers.damage_estimation.server http://127.0.0.1:8201/mcp
+echo "Starting Claim Buddy"
+echo "  photos from   $CLAIM_BUDDY_PHOTO_ROOT"
+if [[ $CLAIM_BUDDY_LLM == ollama ]]; then echo "  Ollama        on: policy search, RAG explanations, message rewording"
+else echo "  Ollama        off: policy sections fetched by number, template messages"; fi
+DAMAGE_GAPS=()
+[[ -x .venv-damage/bin/python ]] || DAMAGE_GAPS+=("no .venv-damage")
+compgen -G "$MODELS/parts/*/model.safetensors" >/dev/null || DAMAGE_GAPS+=("no parts model in $MODELS")
+compgen -G "$MODELS/damage-cardd/*/model.safetensors" >/dev/null || DAMAGE_GAPS+=("no damage model in $MODELS")
+[[ -f artifacts/cost_tables/registry.json ]] || DAMAGE_GAPS+=("no cost table")
+if [[ ${#DAMAGE_GAPS[@]} -eq 0 ]]; then
+  start damage      .venv-damage/bin/python mcp_servers.damage_estimation.server http://127.0.0.1:8201/mcp
+else
+  echo "  damage        SKIPPED. Claims will stop at the estimate and go to a person. Missing:"
+  printf '                  - %s\n' "${DAMAGE_GAPS[@]}"
+  echo "                scripts/setup.sh --check says where to put them."
+fi
 start policy_admin  .venv/bin/python        mcp_servers.policy_admin.server      http://127.0.0.1:8202/mcp
 start workshops     .venv/bin/python        mcp_servers.workshops.server         http://127.0.0.1:8203/mcp
 start notifications .venv/bin/python        mcp_servers.notifications.server     http://127.0.0.1:8204/mcp
