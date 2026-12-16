@@ -1,0 +1,19 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "claim_agent": {
+      "path": "./agents/claim_agent/graph.py:graph",
+      "description": "Claim Buddy Claim Agent: intake, damage estimate, routing under the Claims Handler Policy, offer, workshop tender, choice and finance handover."
+    },
+    "underwriting_agent": {
+      "path": "./agents/underwriting_agent/graph.py:graph",
+      "description": "Claim Buddy Underwriting Agent: reviews referred claims under the Underwriting Rules and returns a cited decision."
+    },
+    "finance_agent": {
+      "path": "./agents/finance_agent/graph.py:graph",
+      "description": "Claim Buddy Finance Agent: matches an invoice to the claim's payable under the Financial Payment Policy and pays, holds, rejects or refers it."
+    }
+  }
+}

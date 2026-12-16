@@ -1,0 +1,5 @@
+# Claim Buddy agents and the lightweight MCP servers (everything except the damage
+# estimation server, which has its own environment: mcp_servers/damage_estimation).
+-r requirements-course.txt
+pillow==12.3.0      # photo checks: EXIF capture time
+pytest>=8,<10

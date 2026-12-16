@@ -1,0 +1,41 @@
+# Underwriting Rules: the values the Underwriting Agent's code applies.
+# The prose rules (underwriting_rules.md) state the same numbers; both carry the same version.
+# All values are placeholders for the team to confirm.
+policy_id: underwriting-rules
+policy_version: "0.1.0"
+currency: SGD
+
+# Section 4.2 and 7.2.
+premium:
+  grace_period_days: 30
+
+# Section 5.
+referral:
+  new_policy_days_under: 14
+  claims_in_12_months_at_least: 3
+  report_delay_hours_over: 72
+  min_mean_damage_confidence: 0.75
+  risk_points_at_least: 4
+
+# Section 6.1.
+risk_factors:
+  new_policy_days_under: 60
+  new_policy_points: 2
+  claims_in_12_months_at_least: 2
+  claim_frequency_points: 2
+  report_delay_hours_over: 24
+  late_report_points: 1
+  unnamed_driver_points: 1
+  young_driver_age_under: 25
+  young_driver_points: 1
+  inexperienced_licence_years_under: 2
+  inexperienced_driver_points: 1
+  premium_overdue_points: 1
+  estimate_high_over: "3000.00"
+  estimate_points: 1
+  large_estimate_high_over: "6000.00"
+  large_estimate_points: 1
+
+# Section 9.
+service_level:
+  response_minutes: 5

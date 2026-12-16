@@ -1,0 +1,21 @@
+# Damage estimation MCP server. Runs in its own environment (.venv-damage), separate from the
+# course environment, because it needs torch and the CLAIM-CMEV SegFormer checkpoints.
+# Model-loading packages are pinned to CLAIM-CMEV's runtime/vision-venv: a SegFormer
+# checkpoint saved by transformers 5.x does not load under 4.x.
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.20.2
+safetensors==0.8.0
+numpy==2.5.4
+pillow==12.3.0
+opencv-python-headless==4.14.0.94
+scipy==1.18.1
+pydantic==2.14.1
+pyyaml>=6,<7
+# claim_cmev imports these at module level (messaging/persistence), though this server never uses them.
+sqlalchemy==2.1.6
+kafka-python==2.3.3
+boto3==1.43.118
+jsonschema>=4.23,<5
+fastmcp==4.2.7
+pytest>=8,<10

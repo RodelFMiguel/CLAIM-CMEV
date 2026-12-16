@@ -1,0 +1,77 @@
+# Claims Handler Policy: machine-readable rule parameters.
+#
+# Section ids match the prose policy (claims_handler_policy.md). Python applies
+# these values; an LLM never does. Every change bumps policy_version, and every estimate and
+# routing decision records the version it used.
+#
+# Read by the damage estimation MCP server (estimation, hidden_damage) and the Claim Agent
+# (everything). The prose policy is claims_handler_policy.md; keep the two in step.
+policy_id: claims-handler-policy
+policy_version: "0.1.0"
+effective_date: "2026-12-16"
+currency: SGD
+
+# Section 5.1: turning observed damage into priced repair operations.
+estimation:
+  # Each CarDD damage type maps to the operations it calls for. An empty list means the
+  # damage has no priced operation, so a human handler prices it.
+  damage_operations:
+    dent: [repair, paint]
+    scratch: [paint]
+    crack: [replace]
+    glass-shatter: [replace]
+    lamp-broken: [replace]
+    tire-flat: []
+  # A replacement supersedes a repair of the same part.
+  replace_supersedes_repair: true
+  # Paint applies only to painted body parts. A replaced painted part is painted as well.
+  painted_parts: [front-bumper, back-bumper, hood, trunk, roof, front-door, back-door,
+                  fender, quarter-panel, rocker-panel, mirror]
+  paint_after_replace: true
+  # The offer basis is applied by the Claim Agent; the estimate reports low, middle and high.
+  offer_basis: middle
+  gst_rate: "0.09"
+  # Unassigned damage at or above this confidence makes the estimate incomplete, because
+  # the cost of damage that is on no known part cannot be priced.
+  unassigned_damage_min_confidence: 0.70
+
+# Section 5.2: hidden damage risk. A claim with this risk goes to a human reviewer.
+hidden_damage:
+  # Dent or crack pixels as a share of the part's visible pixels in one photo.
+  threshold_share: 0.30
+  damage_types: [dent, crack]
+  parts: [front-bumper, back-bumper, fender, quarter-panel, front-door, back-door]
+  # Any crack on these parts is a risk whatever its size.
+  crack_always_parts: [front-bumper, back-bumper]
+
+# Section 3: intake.
+intake:
+  min_photos: 2
+  max_photos: 20
+  max_photo_requests: 2
+
+# Section 6: routing limits. Amounts are SGD including GST, compared with the high estimate.
+routing:
+  stp_max_estimate_high: "3000.00"
+  underwriting_max_estimate_high: "10000.00"
+  total_loss_share_of_sum_insured: "0.60"
+  min_mean_damage_confidence: 0.75
+  max_report_delay_hours: 24
+  new_policy_days: 60
+  claims_in_12_months_for_referral: 2
+  young_driver_age_under: 25
+  inexperienced_licence_years_under: 2
+
+# Sections 7 to 9: offer, tender and choice windows, in minutes.
+offer:
+  acceptance_window_minutes: 15
+tender:
+  first_round_size: 5
+  max_rounds: 2
+  window_minutes: 15
+choice:
+  window_minutes: 10
+
+# Section 10.
+service_level:
+  target_minutes: 60

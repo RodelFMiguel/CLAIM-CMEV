@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim Buddy architecture</title>
+<meta name="claude:search" content="Architecture design for Claim Buddy, a multi-agent motor insurance claims system that goes from accident report to booked repair in one hour. Shows a claim agent, underwriting agent and finance agent talking over A2A, a damage estimation tool built on segmentation models and cost ranges, policy documents turned into rules, and the claim flow across policyholder, workshops and finance. Reads like a technical design document with system diagrams, swimlane flow and a time budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#131e48;--line:#2d3a72;--ink:#eef1ff;--mute:#aeb7e0;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05;max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;max-width:30ch}
+h3{font-size:19px;font-weight:700}
+p,li{max-width:70ch}
+p{margin:0 0 1em}
+a{color:var(--teal)}
+.mute{color:var(--mute)}
+.lede{font-size:18px;color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--ink);background:var(--panel);outline:2px solid var(--teal)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+pre{background:#081029;border:1px solid var(--line);border-radius:10px;padding:16px;margin:0;font-size:13px;line-height:1.5}
+pre code{font-size:13px;overflow-wrap:normal}
+figure{margin:0}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:80ch}
+svg{display:block;max-width:100%;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:8px}
+.decisions div{background:var(--panel);border-radius:12px;padding:16px 18px}
+.decisions b{display:block;font-family:"Red Hat Display",sans-serif;font-size:17px;margin-bottom:4px}
+.decisions span{color:var(--mute);font-size:15px}
+.alt{background:#0e1a42}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.agent{background:var(--panel);border-radius:14px;padding:20px}
+.agent h3{margin-bottom:4px}
+.agent .role{color:var(--mute);margin-bottom:12px}
+.agent dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.agent dt{font-weight:700;font-size:14px;color:var(--teal)}
+.agent dd{margin:0;font-size:15px}
+.agent ol{margin:0;padding-left:20px;font-size:15px}
+.agent.claim{outline:2px solid var(--teal)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;counter-reset:s}
+.steps li{background:var(--panel);border-radius:12px;padding:14px 16px;position:relative;font-size:15px}
+.steps li b{display:block;font-family:"Red Hat Display",sans-serif;font-size:16px;margin-bottom:2px}
+.steps li.new{outline:2px dashed var(--yel)}
+.steps li .tag{font-size:13px;color:var(--yel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.gaps{margin:0;padding-left:20px}
+.gaps li{margin-bottom:8px}
+.gaps b{color:var(--yel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Red Hat Display",sans-serif;font-size:14px;color:var(--mute);font-weight:700}
+td.go{color:var(--teal);font-weight:700}
+td.uw{color:#9fb0ff;font-weight:700}
+td.stop{color:#ff8a73;font-weight:700}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.track{position:relative;height:28px;background:#081029;border-radius:6px}
+.fill{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--teal);color:#08132e;font-size:13px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.fill.uw{background:#7d8cff}
+.fill.wait{background:var(--yel)}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.ask{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ask li{background:var(--panel);border-radius:12px;padding:14px 18px;max-width:none}
+.ask b{display:block}
+.copy{float:right;margin:0 0 8px 12px;font:600 14px "Red Hat Text",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="w hero">
+<div>
+<p class="small">Design proposal · version 0.1 · for the course project team</p>
+<h1>Claim Buddy: three agents, one damage model, policy rules that decide</h1>
+<p class="lede">A <b>Claim Agent</b> runs each claim from accident report to booked repair, aiming for an hour. It calls the CLAIM-CMEV models as a tool to price the damage from photos. It hands cases to an <b>Underwriting Agent</b> when the claims policy says so, and gives the finished assessment to a <b>Finance Agent</b>. The Finance Agent matches the workshop's invoice and pays. The agents talk over A2A and reach every system through MCP tools. Policy thresholds are checked in Python, never by a language model, following the course's invoice examples.</p>
+</div>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1120 640" role="img" aria-label="System architecture: the policyholder app and workshop portal talk to the Claim Agent; the Claim Agent calls the Underwriting and Finance agents over A2A; all three agents use MCP tool servers including the CLAIM-CMEV damage estimation service; policy knowledge, rules and claim state sit in shared stores." style="min-width:860px">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#aeb7e0"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4fc1c6"/></marker>
+</defs>
+<g font-family="Red Hat Text, sans-serif" fill="#eef1ff" font-size="13">
+
+<!-- channels -->
+<text x="20" y="24" fill="#aeb7e0" font-size="12">People outside</text>
+<rect x="20" y="110" width="170" height="74" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="105" y="140" text-anchor="middle" font-weight="700">Policyholder</text>
+<text x="105" y="160" text-anchor="middle" fill="#aeb7e0" font-size="12">web chat (demo UI)</text>
+<rect x="20" y="290" width="170" height="74" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="105" y="320" text-anchor="middle" font-weight="700">Panel workshops</text>
+<text x="105" y="340" text-anchor="middle" fill="#aeb7e0" font-size="12">workshop portal (demo)</text>
+
+<!-- claim agent -->
+<rect x="260" y="40" width="420" height="262" rx="14" fill="#10204f" stroke="#4fc1c6" stroke-width="2"/>
+<text x="280" y="70" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="18">Claim Agent</text>
+<text x="280" y="90" fill="#aeb7e0" font-size="12">LangGraph orchestrator · owns the claim case blackboard</text>
+<g font-size="12">
+<rect x="280" y="108" width="122" height="52" rx="8" fill="#16296a"/><text x="341" y="130" text-anchor="middle">1 Intake and</text><text x="341" y="146" text-anchor="middle">photo guardrails</text>
+<rect x="410" y="108" width="122" height="52" rx="8" fill="#16296a" stroke="#f7e463"/><text x="471" y="130" text-anchor="middle">2 Estimate</text><text x="471" y="146" text-anchor="middle">damage cost</text>
+<rect x="540" y="108" width="122" height="52" rx="8" fill="#16296a"/><text x="601" y="130" text-anchor="middle">3 Route by</text><text x="601" y="146" text-anchor="middle">claims policy</text>
+<rect x="280" y="172" width="122" height="52" rx="8" fill="#16296a"/><text x="341" y="194" text-anchor="middle">4 Offer to PH,</text><text x="341" y="210" text-anchor="middle">tender workshops</text>
+<rect x="410" y="172" width="122" height="52" rx="8" fill="#16296a"/><text x="471" y="194" text-anchor="middle">5 Match, PH</text><text x="471" y="210" text-anchor="middle">picks workshop</text>
+<rect x="540" y="172" width="122" height="52" rx="8" fill="#16296a"/><text x="601" y="194" text-anchor="middle">6 Hand to</text><text x="601" y="210" text-anchor="middle">finance</text>
+</g>
+<text x="280" y="252" fill="#aeb7e0" font-size="12">Waits for people with LangGraph interrupt();</text>
+<text x="280" y="270" fill="#aeb7e0" font-size="12">resumes on their reply. LLM writes messages only.</text>
+
+<!-- channel arrows -->
+<path d="M190 136 H258" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+<text x="196" y="128" fill="#aeb7e0" font-size="11">report, photos,</text>
+<path d="M258 160 H192" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+<text x="196" y="178" fill="#aeb7e0" font-size="11">offer, workshop list</text>
+<path d="M190 316 H220 V250 H258" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+<text x="196" y="306" fill="#aeb7e0" font-size="11">accept / decline</text>
+
+<!-- UW + finance -->
+<rect x="260" y="380" width="200" height="110" rx="14" fill="#141f55" stroke="#7d8cff" stroke-width="2"/>
+<text x="280" y="408" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="16">Underwriting Agent</text>
+<text x="280" y="430" fill="#aeb7e0" font-size="12">A2A service · own graph</text>
+<text x="280" y="450" fill="#aeb7e0" font-size="12">underwriting rules</text>
+<text x="280" y="470" fill="#aeb7e0" font-size="12">→ approve / decline / refer</text>
+<rect x="480" y="380" width="200" height="110" rx="14" fill="#141f55" stroke="#7d8cff" stroke-width="2"/>
+<text x="500" y="408" font-family="Red Hat Display, sans-serif" font-weight="800" font-size="16">Finance Agent</text>
+<text x="500" y="430" fill="#aeb7e0" font-size="12">A2A service · own graph</text>
+<text x="500" y="450" fill="#aeb7e0" font-size="12">financial payment policy</text>
+<text x="500" y="470" fill="#aeb7e0" font-size="12">→ match invoice, pay</text>
+
+<path d="M330 304 V378" stroke="#4fc1c6" fill="none" marker-end="url(#at)" marker-start="url(#at)"/>
+<text x="338" y="336" fill="#4fc1c6" font-size="11">A2A: refer case</text>
+<text x="338" y="352" fill="#4fc1c6" font-size="11">← verdict + reasons</text>
+<path d="M601 304 V378" stroke="#4fc1c6" fill="none" marker-end="url(#at)"/>
+<text x="596" y="336" fill="#4fc1c6" font-size="11" text-anchor="end">A2A: completed</text>
+<text x="596" y="352" fill="#4fc1c6" font-size="11" text-anchor="end">assessment</text>
+
+<!-- invoice path -->
+<path d="M105 364 V516 H580 V492" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+<text x="116" y="508" fill="#aeb7e0" font-size="11">invoice after repair (days later)</text>
+
+<!-- MCP bus -->
+<line x1="730" y1="66" x2="730" y2="462" stroke="#aeb7e0" stroke-dasharray="4 4"/>
+<text x="742" y="24" fill="#aeb7e0" font-size="12">MCP tool servers (FastMCP, HTTP)</text>
+<path d="M682 170 H728" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+<path d="M682 435 H728" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+<path d="M462 435 H478" stroke="#aeb7e0" fill="none"/>
+<text x="690" y="162" fill="#aeb7e0" font-size="11">tools</text>
+
+<g font-size="12">
+<rect x="760" y="40" width="340" height="80" rx="10" fill="#1d2440" stroke="#f7e463" stroke-width="2"/>
+<text x="776" y="64" font-weight="700" font-size="14">Damage estimation</text>
+<text x="776" y="84" fill="#aeb7e0">wraps CLAIM-CMEV: M1 parts · M2 damage</text>
+<text x="776" y="102" fill="#aeb7e0">· M3 summary · M7 cost ranges</text>
+<path d="M730 80 H758" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+
+<rect x="760" y="134" width="340" height="50" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="776" y="156" font-weight="700">Policy admin</text><text x="776" y="174" fill="#aeb7e0">cover, vehicle class, excess, claims history</text>
+<path d="M730 159 H758" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+
+<rect x="760" y="196" width="340" height="50" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="776" y="218" font-weight="700">Workshop network</text><text x="776" y="236" fill="#aeb7e0">panel list, tender, responses</text>
+<path d="M730 221 H758" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+
+<rect x="760" y="258" width="340" height="50" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="776" y="280" font-weight="700">Notifications</text><text x="776" y="298" fill="#aeb7e0">messages to policyholder and workshops</text>
+<path d="M730 283 H758" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+
+<rect x="760" y="320" width="340" height="50" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="776" y="342" font-weight="700">Invoice reader</text><text x="776" y="360" fill="#aeb7e0">vision-language model (qwen2.5vl) → line items</text>
+<path d="M730 345 H758" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+
+<rect x="760" y="382" width="340" height="50" rx="10" fill="#131e48" stroke="#aeb7e0" stroke-opacity=".5"/>
+<text x="776" y="404" font-weight="700">Payments</text><text x="776" y="422" fill="#aeb7e0">reserve, release (simulated ledger)</text>
+<path d="M730 407 H758" stroke="#aeb7e0" fill="none" marker-end="url(#a)"/>
+</g>
+
+<!-- stores -->
+<text x="20" y="560" fill="#aeb7e0" font-size="12">Shared stores</text>
+<g font-size="12">
+<rect x="20" y="572" width="200" height="56" rx="10" fill="#081029" stroke="#2d3a72"/>
+<text x="120" y="596" text-anchor="middle" font-weight="700">Policy documents</text><text x="120" y="614" text-anchor="middle" fill="#aeb7e0">ChromaDB RAG, cited sections</text>
+<rect x="240" y="572" width="200" height="56" rx="10" fill="#081029" stroke="#2d3a72"/>
+<text x="340" y="596" text-anchor="middle" font-weight="700">Rule parameters</text><text x="340" y="614" text-anchor="middle" fill="#aeb7e0">versioned YAML per policy</text>
+<rect x="460" y="572" width="200" height="56" rx="10" fill="#081029" stroke="#2d3a72"/>
+<text x="560" y="596" text-anchor="middle" font-weight="700">Claim case + checkpoints</text><text x="560" y="614" text-anchor="middle" fill="#aeb7e0">Aegra · PostgreSQL</text>
+<rect x="680" y="572" width="200" height="56" rx="10" fill="#081029" stroke="#2d3a72"/>
+<text x="780" y="596" text-anchor="middle" font-weight="700">Photos and invoices</text><text x="780" y="614" text-anchor="middle" fill="#aeb7e0">object store (local disk in demo)</text>
+<rect x="900" y="572" width="200" height="56" rx="10" fill="#081029" stroke="#2d3a72"/>
+<text x="1000" y="596" text-anchor="middle" font-weight="700">Traces and audit</text><text x="1000" y="614" text-anchor="middle" fill="#aeb7e0">LangSmith + audit log</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption>The Claim Agent runs every conversation about the claim; the Finance Agent only sends payment advices and invoice replies to the payee or submitter. Underwriting and Finance run as separate A2A services, each with its own rulebook. Every external system sits behind an MCP tool server, so agents never touch a database directly. The damage estimation server (yellow) is the bridge to CLAIM-CMEV.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#decisions">Key decisions</a><a href="#flow">Claim flow</a><a href="#agents">Agents</a><a href="#damage">Damage estimate</a><a href="#train">Training the estimate</a><a href="#policy">Policies as rules</a><a href="#hour">One-hour budget</a><a href="#safety">Guardrails and audit</a><a href="#build">Build plan</a><a href="#open">Open questions</a>
+</nav>
+
+<section class="band" id="decisions">
+<div class="w">
+<h2>Six decisions shape the design</h2>
+<div class="decisions">
+<div><b>Rules decide, the LLM explains</b><span>Python applies the policy thresholds. Each decision cites the policy section that RAG retrieved, and the case stops for human review if that section is missing. This is the pattern used in m6_src2 and m9.</span></div>
+<div><b>One orchestrator owns the case</b><span>The Claim Agent keeps the authoritative claim state, like the course's blackboard. Underwriting and Finance get a case snapshot and return a verdict; they never write to each other.</span></div>
+<div><b>CLAIM-CMEV becomes a tool, not a pipeline</b><span>Its Kafka pipeline expects a workshop estimate and a surveyor review. We call its model functions directly from one MCP server instead and keep its no-LLM rule.</span></div>
+<div><b>Long waits are interrupts, not loops</b><span>Policyholder acceptance, workshop replies and invoices arrive minutes or days later. LangGraph interrupt() plus Aegra's PostgreSQL checkpoints keep the case paused safely.</span></div>
+<div><b>Offer and tender run in parallel</b><span>Once a claim is approved, the offer goes to the policyholder and the tender goes to workshops at the same time. Waiting on them one after the other would use most of the hour.</span></div>
+<div><b>Any doubt goes to a person</b><span>A missing cost range, weak photo coverage, a failed tool or a decline all route to a human handler with the evidence attached. The default outcome is never "pay".</span></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="flow">
+<div class="w">
+<h2>The claim flow, from accident to booked repair</h2>
+<p>Each box is a node in one agent's graph. Rows are the parties; arrows going between rows are messages (A2A, or notifications to people). Red text marks the exits to human handling.</p>
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1320 470" role="img" aria-label="Swimlane flow: the policyholder reports with photos; the Claim Agent checks photos, estimates damage and routes by the claims policy; straight-through cases go directly to offer and tender, referred cases pass the Underwriting Agent first; the policyholder accepts the amount while workshops accept the job; the Claim Agent matches, the policyholder chooses a workshop, and the Claim Agent books the repair and hands the assessment to the Finance Agent." style="min-width:980px">
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#eef1ff"/></marker>
+<marker id="bt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4fc1c6"/></marker>
+</defs>
+<g font-family="Red Hat Text, sans-serif" font-size="12" fill="#eef1ff">
+<g fill="#081029"><rect x="0" y="10" width="1320" height="90"/><rect x="0" y="190" width="1320" height="90"/><rect x="0" y="370" width="1320" height="90"/></g>
+<g font-weight="700" font-size="13"><text x="12" y="59">Policyholder</text><text x="12" y="149" fill="#4fc1c6">Claim Agent</text><text x="12" y="239" fill="#9fb0ff">Underwriting</text><text x="12" y="329">Workshops</text><text x="12" y="419" fill="#9fb0ff">Finance Agent</text></g>
+
+<g stroke="#eef1ff" stroke-opacity=".55">
+<rect x="121" y="28" width="128" height="54" rx="8" fill="#131e48"/>
+<rect x="271" y="118" width="128" height="54" rx="8" fill="#10204f" stroke="#f7e463" stroke-opacity="1"/>
+<rect x="421" y="118" width="128" height="54" rx="8" fill="#10204f"/>
+<rect x="571" y="208" width="128" height="54" rx="8" fill="#141f55"/>
+<rect x="721" y="118" width="128" height="54" rx="8" fill="#10204f"/>
+<rect x="721" y="28" width="128" height="54" rx="8" fill="#131e48"/>
+<rect x="721" y="298" width="128" height="54" rx="8" fill="#131e48"/>
+<rect x="871" y="118" width="128" height="54" rx="8" fill="#10204f"/>
+<rect x="1021" y="28" width="128" height="54" rx="8" fill="#131e48"/>
+<rect x="1171" y="118" width="128" height="54" rx="8" fill="#10204f"/>
+<rect x="1171" y="388" width="128" height="54" rx="8" fill="#141f55"/>
+</g>
+<g text-anchor="middle">
+<text x="185" y="51">Report accident,</text><text x="185" y="67">upload photos</text>
+<text x="335" y="141">Check photos,</text><text x="335" y="157">estimate damage</text>
+<text x="485" y="141">Route by</text><text x="485" y="157">claims policy</text>
+<text x="635" y="231">Check underwriting</text><text x="635" y="247">rules</text>
+<text x="785" y="141">Send offer and</text><text x="785" y="157">tender in parallel</text>
+<text x="785" y="51">Accept the</text><text x="785" y="67">offered amount</text>
+<text x="785" y="321">Accept the job at</text><text x="785" y="337">the estimate</text>
+<text x="935" y="141">Match: list</text><text x="935" y="157">accepting shops</text>
+<text x="1085" y="51">Choose a</text><text x="1085" y="67">workshop</text>
+<text x="1235" y="141">Book repair,</text><text x="1235" y="157">close assessment</text>
+<text x="1235" y="411">Open payable,</text><text x="1235" y="427">reserve amount</text>
+</g>
+
+<g stroke="#eef1ff" fill="none" stroke-width="1.4">
+<path d="M249 55 H335 V116" marker-end="url(#b)"/>
+<path d="M399 145 H419" marker-end="url(#b)"/>
+<path d="M549 145 H719" marker-end="url(#b)"/>
+<path d="M500 172 V235 H569" stroke="#4fc1c6" marker-end="url(#bt)"/>
+<path d="M699 235 H745 V174" stroke="#4fc1c6" marker-end="url(#bt)"/>
+<path d="M785 118 V84" marker-end="url(#b)"/>
+<path d="M815 172 V296" marker-end="url(#b)"/>
+<path d="M849 55 H935 V116" marker-end="url(#b)"/>
+<path d="M849 325 H935 V174" marker-end="url(#b)"/>
+<path d="M999 145 H1085 V84" marker-end="url(#b)"/>
+<path d="M1149 55 H1235 V116" marker-end="url(#b)"/>
+<path d="M1235 172 V386" stroke="#4fc1c6" marker-end="url(#bt)"/>
+</g>
+<g font-size="11">
+<text x="635" y="138" text-anchor="middle">straight-through</text>
+<text x="508" y="206" fill="#4fc1c6">refer (A2A)</text>
+<text x="706" y="226" fill="#4fc1c6">approved</text>
+<text x="1228" y="300" text-anchor="end" fill="#4fc1c6">A2A: completed assessment</text>
+<text x="485" y="112" text-anchor="middle" fill="#ff8a73">else → human handler or decline</text>
+<text x="635" y="276" text-anchor="middle" fill="#ff8a73">decline → PH told why</text>
+<text x="785" y="96" text-anchor="middle" fill="#ff8a73">reject → own repair, claim later</text>
+<text x="785" y="366" text-anchor="middle" fill="#ff8a73">none accept → widen or handler</text>
+<text x="178" y="96" text-anchor="middle" fill="#aeb7e0">more photos if coverage weak</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption>Only the Claim Agent's row talks to the policyholder and workshops. Underwriting sits on the path only for referred cases, and it hands the case back to the same next step as a straight-through claim.</figcaption>
+</figure>
+
+<h3 style="margin-top:32px">After the repair: invoice to payment (Finance Agent)</h3>
+<ol class="steps">
+<li><b>Invoice arrives</b>The chosen workshop uploads it. A policyholder who rejected the offer uploads their own workshop's invoice for reimbursement. Either way, the graph resumes from its interrupt.</li>
+<li><b>Read the invoice</b>The vision-language tool extracts header and line items (m1 VL notebook pattern).</li>
+<li><b>Three-way match</b>Approved assessment ↔ the workshop's accepted tender ↔ invoice: parts, amounts, workshop identity.</li>
+<li><b>Apply payment policy</b>Tolerance, excess deduction, duplicate check, approval authority by amount.</li>
+<li><b>Pay or raise exception</b>Pay the panel workshop, or reimburse the policyholder. Otherwise route to a finance officer with the variance explained.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="agents">
+<div class="w">
+<h2>Each agent has one rulebook and narrow tools</h2>
+<div class="agents">
+<div class="agent claim">
+<h3>Claim Agent</h3>
+<p class="role">Orchestrator and the policyholder's single point of contact.</p>
+<dl>
+<dt>Graph nodes</dt>
+<dd><ol><li>intake: create case, load policy record</li><li>photo_guardrails: is it a vehicle, enough views, photo dates match the accident</li><li>estimate_damage: call the damage estimation tool</li><li>route_claim: retrieve claims handler policy, apply rules → stp / underwriting / human / decline</li><li>refer_underwriting: A2A call, wait for verdict</li><li>offer_and_tender: fan out with Send(), then interrupt. Workshops can only accept or decline. If the policyholder rejects, the case closes as a self-sourced repair and Finance opens a reimbursement payable.</li><li>match_workshops, ph_choose (interrupt), book_repair</li><li>handover_finance: A2A call with the completed assessment</li></ol></dd>
+<dt>Tools (MCP)</dt><dd>damage estimation, policy admin, workshop network, notifications</dd>
+<dt>Rulebook</dt><dd>Claims Handler Policy</dd>
+<dt>LLM used for</dt><dd>Messages to the policyholder and workshops; summaries of the case for human handlers. Never the route or the amount.</dd>
+</dl>
+</div>
+<div class="agent">
+<h3>Underwriting Agent</h3>
+<p class="role">Checks that the policy really covers this driver, vehicle and event.</p>
+<dl>
+<dt>Graph nodes</dt>
+<dd><ol><li>check_case: the referral from the A2A request</li><li>gather_facts: cover, excess, claims history, watch list read from policy admin (parallel)</li><li>assess: deterministic rules and risk points</li><li>cite: retrieve each section the decision rests on; missing means refer</li><li>write_note: underwriter's note, LLM-reworded behind a number guard</li></ol></dd>
+<dt>Tools (MCP)</dt><dd>policy admin (read only)</dd>
+<dt>Rulebook</dt><dd>Underwriting Rules</dd>
+<dt>Returns</dt><dd>approve · approve_with_conditions (driver excess, payment hold, renewal flag) · decline · refer_to_human, each with cited rules, risk points and a customer-safe reason for declines</dd>
+</dl>
+</div>
+<div class="agent">
+<h3>Finance Agent</h3>
+<p class="role">Turns an approved assessment into a correct payment.</p>
+<dl>
+<dt>Graph nodes</dt>
+<dd><ol><li>register_payable: record the handover (separate action)</li><li>load: payable and invoice</li><li>gather: payee account, workshop GST, premium today, payments made, releases and approvals</li><li>assess: deterministic checks, matching, holds, authority</li><li>cite: retrieve each section; missing means refer</li><li>execute: schedule payment; advise: payee or submitter</li></ol></dd>
+<dt>Tools (MCP)</dt><dd>invoices, payments (accounts and payment run), workshop network, policy admin, notifications</dd>
+<dt>Rulebook</dt><dd>Financial Payment Policy</dd>
+<dt>Returns</dt><dd>pay · nothing_payable · reject · hold · awaiting_approval · refer_to_human, with cited sections; officers release holds and approve by name</dd>
+</dl>
+</div>
+</div>
+
+<h3 style="margin-top:32px">The claim case: one record that all three agents read</h3>
+<p>The Claim Agent owns it; the other agents return reports that it merges with a reducer, as <code>merge_reports</code> does in the m6 orchestrator.</p>
+<button class="copy" id="copyState" type="button">Copy</button>
+<pre><code id="stateCode">class ClaimCase(TypedDict, total=False):
+    claim_id: str
+    status: str                      # fnol → assessed → routed → approved → offered → matched → booked → paid
+                                     # or offered → self_repair → reimbursed
+    policy: dict                     # from policy admin: cover, vehicle_class, excess, sum_insured
+    accident: dict                   # time, place, description, third_party, injury
+    photos: list[dict]               # id, uri, exif_time, sha256, guardrail result
+    estimate: dict                   # damage estimation tool output (below)
+    route: dict                      # outcome, reasons, policy sections cited, rule_version
+    reports: Annotated[dict, merge_reports]   # underwriting, finance verdicts
+    offer: dict                      # amount, excess, ph_response, responded_at
+    tenders: list[dict]              # workshop_id, response, responded_at
+    chosen_workshop: str | None
+    payment: dict                    # payable_id, invoice match, released: bool = False
+    audit: Annotated[list, operator.add]       # every decision, who/what made it, when
+    sla: dict                        # started_at and per-stage deadlines</code></pre>
+</div>
+</section>
+
+<section class="band alt" id="damage">
+<div class="w">
+<h2>CLAIM-CMEV supplies the models; we add one mapping step</h2>
+<p>CLAIM-CMEV was built to <em>check</em> a workshop's estimate against the photos. Claim Buddy has no estimate yet; it has to <em>produce</em> one. The part and damage models and the cost ranges are reusable as they are. The step that turns a damage type into a priced repair operation does not exist yet. That mapping belongs in our Claims Handler Policy.</p>
+<ol class="steps">
+<li><b>Photos</b>From the case, with EXIF orientation applied (<code>vision/transforms.py</code>).</li>
+<li><b>M1 parts</b>SegFormer, 21 part classes. <code>load_parts_segmenter</code>, <code>run_parts_segmentation</code></li>
+<li><b>M2 damage</b>SegFormer on CarDD: dent, scratch, crack, glass shatter, lamp broken, tyre flat. Assigned to parts by mask overlap. <code>assign_damage_to_part</code></li>
+<li class="new"><b>Per-part summary</b><span class="tag">ours, not M3</span><br>Keeps, per part, the damage types and the largest share damaged in any photo. CLAIM-CMEV's M3 rates coverage adequate only after a person confirms it, which a straight-through claim cannot wait for.</li>
+<li class="new"><b>Damage → operation</b><span class="tag">new, from our policy</span><br>dent → repair + paint · scratch → paint · crack, lamp broken, glass shatter → replace</li>
+<li><b>M7 cost range</b><code>lookup_range</code> on part × operation × vehicle class × SGD from the pinned table.</li>
+<li class="new"><b>Estimate</b><span class="tag">new</span><br>Sum the ranges. The offer is the middle of the total range, minus the excess.</li>
+</ol>
+
+<div class="two" style="margin-top:28px">
+<div>
+<h3>What the tool returns</h3>
+<p class="small">Illustrative values; real ranges come from the published M7 table, which is synthetic.</p>
+<pre><code>{
+  "claim_id": "CB-0001",
+  "vehicle_class": "sedan_standard",
+  "cost_table_version": "&lt;pinned&gt;",
+  "lines": [
+    {"part": "front-bumper", "side": null,
+     "damage": ["dent", "scratch"], "operation": "repair",
+     "range_sgd": ["420.00", "610.00"],
+     "photos": ["p1", "p3"], "confidence": 0.86},
+    {"part": "front-bumper", "side": null,
+     "damage": ["dent", "scratch"], "operation": "paint",
+     "range_sgd": ["300.00", "450.00"], "photos": ["p1", "p3"]},
+    {"part": "headlight", "side": "left",
+     "damage": ["lamp-broken"], "operation": "replace",
+     "range_sgd": ["380.00", "540.00"], "photos": ["p2"]}
+  ],
+  "estimate_sgd": {"low": "1100.00", "high": "1600.00"},
+  "coverage": "sufficient",
+  "unpriced": [],
+  "synthetic_prices": true
+}</code></pre>
+</div>
+<div>
+<h3>Gaps to close before it works end to end</h3>
+<ul class="gaps">
+<li><b>Cost table built into Claim Buddy.</b> Table <code>ct-20260922-76c1a65a</code> lives in <code>claim_buddy/artifacts/cost_tables</code>. Only 85 of 216 keys have a range; sparse keys are withheld on purpose, so many claims will come back incomplete.</li>
+<li><b>No damage-to-operation mapping.</b> M7's key has no damage type. We define the mapping in the Claims Handler Policy, versioned with the rest of the rules.</li>
+<li><b>Vehicle class comes from the policy record.</b> M7 needs one of four classes; the policy admin tool must supply it, or the line is unpriced.</li>
+<li><b>Unpriced parts block straight-through.</b> Wheels, tyres and licence plates have no cost key, and sparse keys are withheld. Any "absent" or "withheld" line sends the claim to a human handler.</li>
+<li><b>M3 is not used.</b> Its coverage state needs a human confirmation by design, so the damage server keeps its own simpler per-part summary.</li>
+<li><b>Separate Python environment.</b> The models need torch and SegFormer weights from <code>runtime/vision-venv</code>. Run the damage MCP server there, apart from the course environment.</li>
+<li><b>Prices are synthetic.</b> Every offer in the demo must carry that marker, as CLAIM-CMEV's own screens do.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="train">
+<div class="w">
+<h2>No CMEV data links photos to costs, so we train a chain of models joined by part</h2>
+<p>CMEV has real photos with no prices, and synthetic prices with no photos. Not a single record pairs a damaged car photo with what its repair cost. A model that maps photos straight to cost has nothing to learn from. We train each link of the chain on the data that exists for that link. The links are joined by one shared list of part names.</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>CMEV data</th><th>Photos</th><th>Costs</th><th>What it trains</th></tr></thead>
+<tbody>
+<tr><td>CarDD: 4,000 real photos (2,816 train · 810 val · 374 test), 8,740 damage masks, 6 damage types</td><td>yes</td><td>no</td><td>M2 damage model (done); repair-action labels (new)</td></tr>
+<tr><td>Parts dataset: 998 photos, 21 part classes</td><td>yes</td><td>no</td><td>M1 part model (done)</td></tr>
+<tr><td>Synthetic surveyor claims: 250 claims (500 document pages), 1,381 costed lines: part, side, repair or replace, unit price, labour, make, model year, 9% GST; split 175 / 38 / 37 claims</td><td>document scans only</td><td>yes</td><td>Price model and claim-total calibration (new)</td></tr>
+<tr><td>M7 synthetic price grid: part × repair/replace/paint × vehicle class</td><td>no</td><td>yes</td><td>Paint prices, and a cross-check on the price model</td></tr>
+<tr><td>Demo claims: 6 sets with photos, documents and the agreed amount</td><td>yes</td><td>yes</td><td>End-to-end check only; too few to train on</td></tr>
+</tbody>
+</table>
+</div>
+
+<ol class="steps" style="margin-top:24px">
+<li><b>A · See the damage</b><span class="tag">already trained</span><br>M1 and M2 give, per part and side: damage types, the share of the part that is damaged, the number of damage regions, confidence and view.</li>
+<li class="new"><b>B · Choose repair or replace</b><span class="tag">new model, AI-labelled</span><br>A classifier from A's features to repair or replace. Paint comes from a policy rule (any repaired outer panel is painted). Compare it against a rule-only baseline.</li>
+<li class="new"><b>C · Price each line</b><span class="tag">new model</span><br>Trained on the 175 training claims: part, side and action, plus make and year → separate ranges for unit price and labour.</li>
+<li class="new"><b>D · Total the claim</b><span class="tag">new calibration</span><br>Add up the lines and add 9% GST. Calibrate the total's range on the 38 validation claims and report on the 37 test claims. The offer is the middle of the range.</li>
+</ol>
+
+<div class="two" style="margin-top:28px">
+<div>
+<h3>How to train each new link</h3>
+<ul>
+<li><b>AI labels for B.</b> No dataset says whether a damaged part was repaired or replaced, so a vision-language model labels them. For every damaged part in the CarDD training and validation photos (thousands, not 600):
+<ol>
+<li>Crop the part and overlay the M1/M2 masks.</li>
+<li>Ask the model, with the labelling guide from the claims policy, for JSON with the action, its confidence and a short reason.</li>
+<li>Label each crop twice with differently worded prompts. Keep only the labels where both answers agree with high confidence; drop the rest.</li>
+</ol>
+Use qwen2.5vl:7b locally, as the course does. CarDD's licence comes through the publisher's form, so check its terms before sending any photo to a cloud model.</li>
+<li><b>One human check on the labels.</b> Before training, the team reviews about 100 AI labels on held-out CarDD test photos. The agreement rate is the ceiling for model B, and it is the only proof that the labels can be trusted.</li>
+<li><b>Model for B.</b> LightGBM on about ten mask features, compared with the rule baseline. Report macro F1 and, separately, how often a needed replace is caught: calling a replace a repair underprices the claim, and the workshop then declines.</li>
+<li><b>Model for C.</b> Reuse M7's two methods (<code>empirical.py</code> with its conformal step, and <code>lightgbm_quantile.py</code>) on the claims lines. Unit price and labour are separate targets. First map the 22 synthetic part codes to CMEV parts and sides, for example <code>LIGHT-HEADLAMP-LH</code> → headlight, left.</li>
+<li><b>Calibration for D.</b> The ranges of the lines cannot simply be added: the sum of each line's upper bound overstates the total's upper bound. Fit a conformal interval directly on validation claim totals.</li>
+</ul>
+</div>
+<div>
+<h3>What the data will and won't support</h3>
+<ul class="gaps">
+<li><b>Price is mostly part plus action.</b> In the synthetic claims, part and action explain 77% of the price variance; adding make raises that to 80%. Luxury makes are not dearer. Expect C to behave like a lookup table with honest ranges. The range is what matters, not a clever point estimate.</li>
+<li><b>Hidden parts can't be seen.</b> Bumper reinforcements and retainers make up 251 of the 1,381 lines, and no photo shows them. Their co-occurrence with visible parts is random in this data, so it can't be learned. Instead, the claims policy sends a large dent or crack on a bumper, fender, quarter panel or door to a human reviewer. Step A's damaged-share feature drives that rule.</li>
+<li><b>No paint lines.</b> The claims data only has repair and replace, so paint prices come from M7.</li>
+<li><b>Wheels.</b> The claims price alloy wheels, but M2 detects only a flat tyre, and M7 has no wheel key. Leave wheels to a human handler.</li>
+<li><b>All prices are synthetic.</b> Test scores show that the method works. They say nothing about real Singapore repair prices.</li>
+<li><b>Not recommended:</b> training a direct photo-to-cost model (there are no pairs to learn from), or asking the vision-language model for a price. Its answer can't be reproduced or checked against the policy.</li>
+</ul>
+</div>
+</div>
+
+<h3 style="margin-top:28px">Live claims become the missing training data</h3>
+<p>Every settled claim produces what CMEV lacks: photos together with the agreed parts, actions and amounts, and later the final invoice. A workshop declining at the estimate suggests the estimate was too low. A policyholder's self-sourced repair invoice shows what the market charged. Store these with the claim case, and retrain links B and C on real pairs once there are enough. That feedback loop is the one CMEV's own design calls write-back.</p>
+</div>
+</section>
+
+<section class="band" id="policy">
+<div class="w">
+<h2>Each policy is a document for people and a rule file for code</h2>
+<p>The prose version goes into ChromaDB so agents can cite the governing section. The numbers live in a YAML file with the same section ids and a version. Python reads the YAML and applies it. If the decision needs a section that retrieval did not return, the case goes to human review, as <code>final_decision</code> does in the m9 sample. Values below are sample settings for the team to replace.</p>
+
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Claims handler policy rule</th><th>Sample condition</th><th>Route</th></tr></thead>
+<tbody>
+<tr><td>Cover in force, nothing excluded</td><td>Policy active on accident date; cause not excluded</td><td class="stop">decline if not</td></tr>
+<tr><td>Straight-through</td><td>Estimate high ≤ SGD 3,000; every line priced; coverage sufficient; mean confidence ≥ 0.75; no injury or third party; reported within 24 h; claims in last 12 months &lt; 2</td><td class="go">stp</td></tr>
+<tr><td>Underwriting referral</td><td>Estimate SGD 3,000–10,000; or policy under 60 days old; or 2+ claims in 12 months; or driver not named; or vehicle details differ from the policy</td><td class="uw">underwriting</td></tr>
+<tr><td>Human handler</td><td>Estimate &gt; SGD 10,000 or &gt; 60% of sum insured (possible total loss); injury or third party; any unpriced line; coverage still weak after 2 photo requests; any tool failure</td><td class="stop">human</td></tr>
+<tr><td>Hidden damage risk</td><td>A large dent or crack on a bumper, fender, quarter panel or door: dent or crack covers 30% or more of the part in a photo, or there is any crack on a bumper. Parts behind it may be damaged too.</td><td class="stop">human</td></tr>
+<tr><td>Offer basis</td><td>Offer = middle of the claim-total range, minus the policy excess</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Underwriting rules (v0.1.0, written)</h3>
+<ul>
+<li>Decline: not in force, no own-damage cover, or a premium overdue more than 30 days</li>
+<li>Refer to a person: watch list, policy under 14 days old, 3+ claims in 12 months, report over 72 hours, weak photo evidence</li>
+<li>Risk points: new policy 2, two claims 2, late report, unnamed, young or new driver, overdue premium, estimate over SGD 3,000 and over SGD 6,000 1 each; 4 or more → refer</li>
+<li>Approve with conditions: the driver's excess from the policy schedule; payment held for an overdue premium or an unchecked unnamed driver; renewal flag after two claims</li>
+<li>The watch list and risk points are never given to the policyholder as a reason</li>
+</ul>
+</div>
+<div>
+<h3>Financial payment policy (sample)</h3>
+<ul>
+<li>Pay only a panel workshop with verified bank details</li>
+<li>Invoice parts ⊆ approved parts; total ≤ approved amount + 5% or SGD 200, whichever is lower</li>
+<li>The policyholder pays the excess to the workshop; we pay the invoice less the excess</li>
+<li>Reject duplicates (same workshop and number, or same content), wrong sums, wrong GST, bad dates or the wrong workshop</li>
+<li>Hold for an unverified bank account, an unpaid premium or an unchecked unnamed driver, until a fact or a named officer releases it</li>
+<li>Up to SGD 5,000 the agent releases payment; above that a finance officer approves</li>
+<li>Self-sourced repair: reimburse the full invoice less the excess in the purchased policy, with no cap. Invoice parts must still match the assessed damage.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="hour">
+<div class="w">
+<h2>The hour is mostly waiting for people</h2>
+<p>The clock starts once all photos are in, so time spent reporting and taking photos doesn't count. Below is a target budget for a referred claim, which is the slower path. Machine steps take minutes; most of the hour is spent waiting for the policyholder and the workshops. Running the offer and the tender in parallel leaves about 18 minutes spare. Payment happens after the repair and sits outside the hour.</p>
+<div class="bars" id="bars"></div>
+<div class="axis" style="margin-top:6px"><div></div><div><span>photos in</span><span>15</span><span>30</span><span>45</span><span>60</span></div></div>
+<div class="legend"><span><i style="background:#4fc1c6"></i>Claim Agent</span><span><i style="background:#7d8cff"></i>Underwriting Agent</span><span><i style="background:#f7e463"></i>Waiting for people</span></div>
+<p class="small" style="margin-top:10px">Targets, not measurements. A straight-through claim skips the 10-minute underwriting step.</p>
+</div>
+</section>
+
+<section class="band" id="safety">
+<div class="w">
+<h2>Guardrails, tracing and evaluation come from modules 5 and 8</h2>
+<div class="two">
+<div>
+<h3>Before and after the model</h3>
+<ul>
+<li><b>Photo checks:</b> the VL model confirms each photo shows a vehicle. EXIF time must fall in the accident window. A SHA-256 hash against earlier claims catches reused photos.</li>
+<li><b>Free-text checks:</b> the accident description is screened for prompt injection before any LLM node reads it.</li>
+<li><b>Outgoing message checks:</b> every message to the policyholder or a workshop must carry the rule-computed amount and route exactly. The LLM may not promise anything the decision does not contain.</li>
+<li><b>Payment interlock:</b> <code>payment.released</code> stays false unless the Finance Agent's match and authority checks pass. This is the course's <code>payment_released: false</code>, made conditional.</li>
+</ul>
+</div>
+<div>
+<h3>Watching and testing it</h3>
+<ul>
+<li><b>Tracing:</b> LangSmith spans for every node, tool and A2A call. Policyholder names, contact details and plate numbers are redacted before upload.</li>
+<li><b>Audit log:</b> each decision is appended to <code>audit</code> with the rule version, the cited sections and the inputs.</li>
+<li><b>Evaluation set:</b> labelled scenarios checked in Python, with an LLM judge for message quality only:
+straight-through small dent · underwriting approve · underwriting decline · total-loss referral · unpriced part · weak photos then resubmit · no workshop accepts · invoice within tolerance · invoice over tolerance · duplicate invoice.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="build">
+<div class="w">
+<h2>Built in five steps, reusing the course code</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Step</th><th>What we build</th><th>Course source to copy from</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1 Data and policies</td><td>Sample policyholders, vehicles, workshops; three policy documents in Markdown plus YAML; ChromaDB ingest</td><td>m2_src3 RAG, m9 <code>policy_store.py</code></td><td>Built: all three policies written (v0.1.0), seeded synthetic data</td></tr>
+<tr><td>2 MCP servers</td><td>Damage estimation (CLAIM-CMEV venv), policy admin, workshop network, notifications, invoice reader, payments</td><td>m3_src2 FastMCP server, m1 VL notebook</td><td>Built: all six servers</td></tr>
+<tr><td>3 Claim Agent graph</td><td>Nodes, interrupts, Send() fan-out to workshops, deterministic router</td><td>m6_src2 LangGraph orchestrator, m9 <code>logic.py</code></td><td>Built and tested; live demo books a claim end to end</td></tr>
+<tr><td>4 UW and Finance agents</td><td>Two graphs, each wrapped as an A2A service with an Agent Card</td><td>m6_src2 specialist server</td><td>Built: both A2A services, called by the Claim Agent</td></tr>
+<tr><td>5 Run and prove</td><td>aegra.json with three graphs, demo UI for policyholder and workshop, guardrails, traces, evaluation set</td><td>m9 Aegra, m8 guardrails, m5 tracing and evaluation</td><td>Built: <code>aegra.json</code> with three graphs, demo desk, input and output guardrails, 20-scenario evaluation set, start script; tracing via LangSmith settings</td></tr>
+</tbody>
+</table>
+</div>
+<pre style="margin-top:20px"><code>claim_buddy/
+  policies/        claims_handler_policy · underwriting_rules · financial_payment_policy   (.md + .yaml)
+  mcp_servers/     damage_estimation (8201, own venv) · policy_admin (8202) · workshops (8203)
+                   notifications (8204) · invoices (8205) · payments (8206)
+  agents/          claim_agent/ · underwriting_agent/ (A2A 8301) · finance_agent/ (A2A 8302)
+                   clients.py · guardrails.py
+  ui/desk.py       demo desk (8400): policyholder, workshops, finance officer
+  evals/           scenarios.json · run_evals.py
+  scripts/         start_all.sh · stop_all.sh · reset_demo_data.sh
+  aegra.json · README.md</code></pre>
+<p class="small" style="margin-top:10px">Models, all local through Ollama as in the course: llama3.1:8b for messages and summaries, qwen2.5vl:7b for photo checks and invoice reading, nomic-embed-text for policy retrieval.</p>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="w">
+<h2>Decided, and still open</h2>
+<div class="two">
+<div>
+<h3>Decided</h3>
+<ul class="ask">
+<li><b>Workshops accept or decline only.</b>There are no counter-offers, so the tender needs no negotiation step.</li>
+<li><b>A policyholder who rejects the offer sources their own repair.</b>They claim reimbursement later with the invoice, through the Finance Agent.</li>
+<li><b>Reimbursement has no cap.</b>The full invoice is paid less the excess in the purchased policy; invoice parts must still match the assessed damage.</li>
+<li><b>The hour starts once all photos are in.</b>Reporting and photo-taking time doesn't count.</li>
+<li><b>We offer the middle of the estimate range.</b>The offer is the middle of the claim-total range, minus the excess.</li>
+<li><b>Hidden damage risk goes to a human reviewer.</b>A dent or crack covering 30% or more of a bumper, fender, quarter panel or door, or any bumper crack, stops straight-through processing.</li>
+<li><b>AI labels the repair actions.</b>A local vision-language model labels them, keeping only labels where two prompts agree, with one human spot-check of about 100.</li>
+</ul>
+</div>
+<div>
+<h3>Still open</h3>
+<ul class="ask">
+<li><b>Who does the 100-label spot-check?</b>About half an hour of one team member's time.</li>
+<li><b>Real thresholds.</b>The Claims Handler Policy now states them (straight-through up to an SGD 3,000 high estimate, underwriting up to SGD 10,000, and so on), but every figure is still a placeholder for the team to confirm.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const rows=[
+ ["Photo checks and estimate",0,3,""],
+ ["Route by claims policy",3,4,""],
+ ["Underwriting check",4,14,"uw"],
+ ["Offer to policyholder",14,29,"wait"],
+ ["Tender to workshops",14,29,"wait"],
+ ["Match and send list",29,30,""],
+ ["Policyholder picks workshop",30,40,"wait"],
+ ["Book repair, hand to finance",40,42,""],
+ ["Buffer",42,60,"buf"]
+];
+const box=document.getElementById('bars');
+box.innerHTML=rows.map(r=>{
+ const [name,a,b,c]=r;
+ const st=c==='buf'?'background:transparent;border:1px dashed #aeb7e0;color:#aeb7e0':'';
+ return `<div class="bar"><div>${name}</div><div class="track"><div class="fill ${c}" style="left:${a/60*100}%;width:${(b-a)/60*100}%;${st}">${b-a} min</div></div></div>`;
+}).join('');
+const btn=document.getElementById('copyState');
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(document.getElementById('stateCode').textContent);btn.textContent='Copied'}
+ catch(e){btn.textContent='Select and copy'}
+ setTimeout(()=>btn.textContent='Copy',1800);
+});
+}
+</script>
+</body>
+</html>
