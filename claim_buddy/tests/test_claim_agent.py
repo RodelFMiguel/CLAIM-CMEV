@@ -259,3 +259,13 @@ def test_message_guard_keeps_amounts_exact():
     assert not guard(base.replace("420.00", "400.00"), base)
     assert not guard(base + " You may also get SGD 50.00 back.", base)
     assert re.search(r"SGD 500\.00", base)
+
+
+def test_the_desk_has_controls_for_every_wait_of_the_claim_agent():
+    """The desk draws buttons by the interrupt's waiting_for name. A name it does not know leaves the claim stuck
+    on screen (this happened with workshop_choice), so every name the graph uses must appear in the desk."""
+    import re
+    graph = (ROOT / "agents" / "claim_agent" / "graph.py").read_text()
+    desk = (ROOT / "ui" / "desk.py").read_text()
+    waits = set(re.findall(r'"waiting_for": "([a-z_]+)"', graph))
+    assert waits and {w for w in waits if f'"{w}"' not in desk.split("async def actions", 1)[1]} == set()

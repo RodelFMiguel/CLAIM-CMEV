@@ -354,7 +354,7 @@ td.stop{color:#ff8a73;font-weight:700}
 <dd><ol><li>register_payable: record the handover (separate action)</li><li>load: payable and invoice</li><li>gather: payee account, workshop GST, premium today, payments made, releases and approvals</li><li>assess: deterministic checks, matching, holds, authority</li><li>cite: retrieve each section; missing means refer</li><li>execute: schedule payment; advise: payee or submitter</li></ol></dd>
 <dt>Tools (MCP)</dt><dd>invoices, payments (accounts and payment run), workshop network, policy admin, notifications</dd>
 <dt>Rulebook</dt><dd>Financial Payment Policy</dd>
-<dt>Returns</dt><dd>pay · nothing_payable · reject · hold · awaiting_approval · refer_to_human, with cited sections; officers release holds and approve by name</dd>
+<dt>Returns</dt><dd>pay · nothing_payable · reject · hold · awaiting_approval · refer_to_human, with cited sections; officers release holds, approve by name, or authorise payment of a referred or held invoice with a reason (section 9.3). Once paid, the desk records the claim as closed in the Claim Agent's state</dd>
 </dl>
 </div>
 </div>
@@ -536,6 +536,7 @@ Use qwen2.5vl:7b locally, as the course does. CarDD's licence comes through the 
 <li>Reject duplicates (same workshop and number, or same content), wrong sums, wrong GST, bad dates or the wrong workshop</li>
 <li>Hold for an unverified bank account, an unpaid premium or an unchecked unnamed driver, until a fact or a named officer releases it</li>
 <li>Up to SGD 5,000 the agent releases payment; above that a finance officer approves</li>
+<li>A named finance officer may pay a referred, held or over-limit invoice manually, with a recorded reason (section 9.3). It never overrides a rejection, an unverified payee account or a second payment, and the amount stays invoice total less excess</li>
 <li>Self-sourced repair: reimburse the full invoice less the excess in the purchased policy, with no cap. Invoice parts must still match the assessed damage.</li>
 </ul>
 </div>

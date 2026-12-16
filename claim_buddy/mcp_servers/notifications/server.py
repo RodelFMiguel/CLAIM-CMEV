@@ -11,13 +11,13 @@ from __future__ import annotations
 
 import os
 import re
-from functools import cache
+
 from pathlib import Path
 from typing import Any
 
 from fastmcp import FastMCP
 
-from ..common import APPEND, READ_ONLY, InputError, answer, connect, db_path, now_iso, require
+from ..common import cache, APPEND, READ_ONLY, InputError, answer, connect, db_path, now_iso, require
 
 RECIPIENT = re.compile(r"^(policyholder:PH-\d{3}|workshop:WS-\d{2}|claims_handler|claims_operations|finance_officer)$")
 

@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import json
 import os
-from functools import cache
+
 
 from fastmcp import FastMCP
 
-from ..common import APPEND, READ_ONLY, answer, db_path
+from ..common import cache, APPEND, READ_ONLY, answer, db_path
 from .store import WorkshopStore
 
 

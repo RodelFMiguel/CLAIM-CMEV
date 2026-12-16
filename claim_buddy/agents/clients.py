@@ -94,8 +94,27 @@ class McpPayments:
         return (await self.tools.call("list_payments", claim_id=claim_id, payee_id=payee_id))["payments"]
 
 
+AGENT_NAMES = {url("underwriting"): "Underwriting Agent", url("finance"): "Finance Agent"}
+
+
 async def call_agent(base_url: str, request: dict[str, Any], timeout: float = 300.0) -> dict[str, Any]:
     """Send one JSON request to an A2A agent and return the JSON object in its first artifact."""
+    from agents import conversation_log as log
+    them, action, claim = AGENT_NAMES.get(base_url, base_url), str(request.get("action", "request")), log.claim_of(request)
+    log.record(sender=log.me(), receiver=them, channel="A2A", kind="request", subject=action, payload=request,
+               claim_id=claim)
+    try:
+        result = await _call_agent(base_url, request, timeout)
+    except Exception as exc:
+        log.record(sender=them, receiver=log.me(), channel="A2A", kind="error", subject=action, payload=str(exc),
+                   claim_id=claim)
+        raise
+    log.record(sender=them, receiver=log.me(), channel="A2A", kind="reply", subject=action, payload=result,
+               claim_id=claim or log.claim_of(result))
+    return result
+
+
+async def _call_agent(base_url: str, request: dict[str, Any], timeout: float) -> dict[str, Any]:
     import httpx
     from a2a.client import A2ACardResolver, ClientConfig, create_client
     from a2a.helpers import new_text_message
@@ -105,9 +124,11 @@ async def call_agent(base_url: str, request: dict[str, Any], timeout: float = 30
     try:
         async with httpx.AsyncClient(timeout=timeout) as http:
             card = await A2ACardResolver(httpx_client=http, base_url=base_url).get_agent_card()
-            client = await create_client(agent=card, client_config=ClientConfig(streaming=False))
+            client = await create_client(agent=card, client_config=ClientConfig(streaming=False, httpx_client=http))
             try:
                 message = new_text_message(json.dumps(request, default=str), role=Role.ROLE_USER)
+                from agents import conversation_log as log
+                message.metadata.update({"sender": log.me()})
                 response = None
                 async for item in client.send_message(SendMessageRequest(message=message)):
                     response = item

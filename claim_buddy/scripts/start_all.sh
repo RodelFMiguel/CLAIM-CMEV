@@ -7,6 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ ! -x .venv/bin/python ]]; then echo "No .venv: run scripts/setup.sh first."; exit 1; fi
+if [[ -f .env ]]; then set -a; source .env; set +a; fi   # local secrets (LangSmith key etc.), not committed
 eval "$(.venv/bin/python -c '
 import shlex, defaults as d
 print("CMEV=" + shlex.quote(str(d.cmev_root())))
@@ -37,6 +38,8 @@ echo "Starting Claim Buddy"
 echo "  photos from   $CLAIM_BUDDY_PHOTO_ROOT"
 if [[ $CLAIM_BUDDY_LLM == ollama ]]; then echo "  Ollama        on: policy search, RAG explanations, message rewording"
 else echo "  Ollama        off: policy sections fetched by number, template messages"; fi
+if [[ ${LANGSMITH_TRACING:-false} == true ]]; then echo "  LangSmith     on: project '${LANGSMITH_PROJECT:-default}'"
+else echo "  LangSmith     off: set LANGSMITH_TRACING=true and LANGSMITH_API_KEY (or put them in .env) to trace"; fi
 DAMAGE_GAPS=()
 [[ -x .venv-damage/bin/python ]] || DAMAGE_GAPS+=("no .venv-damage")
 compgen -G "$MODELS/parts/*/model.safetensors" >/dev/null || DAMAGE_GAPS+=("no parts model in $MODELS")

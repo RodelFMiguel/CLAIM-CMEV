@@ -2,7 +2,7 @@
 # The prose policy (financial_payment_policy.md) states the same numbers; both carry the same version.
 # All values are placeholders for the team to confirm.
 policy_id: financial-payment-policy
-policy_version: "0.1.0"
+policy_version: "0.2.0"
 currency: SGD
 
 # Section 4.2.

@@ -14,13 +14,13 @@ from __future__ import annotations
 import os
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
-from functools import cache
+
 from pathlib import Path
 from typing import Any
 
 from fastmcp import FastMCP
 
-from ..common import APPEND, READ_ONLY, SGT, InputError, answer, connect, db_path, now_iso, require
+from ..common import cache, APPEND, READ_ONLY, SGT, InputError, answer, connect, db_path, now_iso, require
 
 # Fictional accounts. WS-05's bank details are not verified yet; PH-003 has no account on record.
 PAYEES = [

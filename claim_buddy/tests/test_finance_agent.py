@@ -6,6 +6,7 @@ import asyncio
 import socket
 import threading
 import time
+from decimal import Decimal
 
 import pytest
 
@@ -131,6 +132,44 @@ def test_payment_above_the_limit_needs_a_named_approver(system):
     assert done["rerun"]["decision"] == "pay" and done["rerun"]["payment"]["approved_by"] == "B. Lim"
 
 
+# ---------------------------------------------------------------- officer payment (9.3)
+
+def officer_pay(system, claim_id, invoice_id, officer="A. Tan", reason="checked with the workshop"):
+    return asyncio.run(system.finance.officer_payment(claim_id, invoice_id, officer, reason))
+
+
+def test_officer_can_pay_a_referred_invoice_at_the_rule_amount(system):
+    register(system)
+    d = submit_and_process(system, "CB-F1", make_invoice("CB-F1", [*GOOD, ("bonnet", "paint", "100.00")]))
+    assert d["decision"] == "refer_to_human"
+    paid = officer_pay(system, "CB-F1", d["invoice_id"])
+    assert paid["decision"] == "pay" and paid["amount_payable"] == str(Decimal(paid["invoice_total"]) - Decimal("500.00"))
+    assert paid["payment"]["approved_by"] == "A. Tan" and "9.3" in {c["section"] for c in paid["citations"]}
+    assert any(f["effect"] == "authorised" and "checked with the workshop" in f["reason"] for f in paid["findings"])
+    claim = system.finance.get_claim("CB-F1")
+    assert claim["payable"]["status"] == "paid" and claim["authorisations"][d["invoice_id"]]["by"] == "A. Tan"
+    assert officer_pay(system, "CB-F1", d["invoice_id"])["status"] == "refused"        # 9.2: paid once
+
+
+def test_officer_payment_needs_a_name_and_a_reason(system):
+    register(system)
+    d = submit_and_process(system, "CB-F1", make_invoice("CB-F1", [*GOOD, ("bonnet", "paint", "100.00")]))
+    assert officer_pay(system, "CB-F1", d["invoice_id"], officer="")["status"] == "refused"
+    assert officer_pay(system, "CB-F1", d["invoice_id"], reason="")["status"] == "refused"
+    assert asyncio.run(system.payments.list("CB-F1")) == []
+
+
+def test_officer_payment_does_not_override_an_unverified_account_or_a_rejection(system):
+    register(system, workshop="WS-05")
+    inv = make_invoice("CB-F1", GOOD, issuer_id="WS-05", issuer_name="Tampines Autocraft")
+    d = submit_and_process(system, "CB-F1", inv, submitted_by="workshop:WS-05")
+    assert officer_pay(system, "CB-F1", d["invoice_id"])["decision"] == "hold"           # 7.1 still applies
+    register(system, claim_id="CB-F2")
+    bad = submit_and_process(system, "CB-F2", make_invoice("CB-F2", GOOD, gst="50.00"))
+    assert officer_pay(system, "CB-F2", bad["invoice_id"])["decision"] == "reject"       # 4.2 still applies
+    assert asyncio.run(system.payments.list("CB-F1")) == [] and asyncio.run(system.payments.list("CB-F2")) == []
+
+
 # ---------------------------------------------------------------- underwriting conditions (8)
 
 def test_overdue_premium_holds_until_released(system):
@@ -205,7 +244,7 @@ def test_policy_document_states_the_rule_file_values():
                 f"SGD {POLICY.tolerance_cap:,.0f}", f"SGD {POLICY.arithmetic_tolerance}", f"SGD {POLICY.gst_tolerance}",
                 f"{POLICY.gst_rate * 100:.0f}% of the subtotal", f"up to SGD {POLICY.auto_pay_limit:,.0f}"]
     assert [e for e in expected if e not in text] == []
-    assert {"3.1", "4.2", "5.3", "6.3", "7.1", "8.1", "8.2", "9.1", "10.1", "11.2"} <= {
+    assert {"3.1", "4.2", "5.3", "6.3", "7.1", "8.1", "8.2", "9.1", "9.3", "10.1", "11.2"} <= {
         s.section_id for s in load_sections(ROOT / "policies" / "financial_payment_policy.md")}
 
 

@@ -48,10 +48,14 @@ def load_payment_policy(path: Path) -> PaymentPolicy:
                          d(raw["tolerance"]["cap"]), d(raw["authority"]["auto_pay_limit"]))
 
 
+OFFICER_CAN_AUTHORISE = frozenset({"unapproved_lines", "over_tolerance", "unassessed_parts", "premium_unpaid",
+                                   "premium_unknown", "licence_not_checked", "above_authority"})
+
+
 @dataclass(frozen=True)
 class Finding:
     rule: str
-    effect: str        # reject | refer | hold | approval | info
+    effect: str        # reject | refer | hold | approval | authorised | info
     section: str
     reason: str
 
@@ -200,6 +204,13 @@ def assess_invoice(ctx: Mapping[str, Any], policy: PaymentPolicy) -> dict[str, A
             ctx.get("approved_invoices") or ()):
         add("above_authority", "approval", "9.1", f"payment {amount} above the SGD {policy.auto_pay_limit} limit")
 
+    # Section 9.3: a named officer's payment authorisation clears referrals, holds under section 8 and the
+    # approval under 9.1. It never clears a rejection, a payee account problem (7.1) or a second payment (9.2).
+    officer = (ctx.get("authorised_invoices") or {}).get(record.get("invoice_id"))
+    if officer:
+        findings = [Finding(f.rule, "authorised", f.section, f"{f.reason} (authorised by {officer['by']}: "
+                            f"{officer['reason']})") if f.rule in OFFICER_CAN_AUTHORISE else f for f in findings]
+
     effects = {f.effect for f in findings}
     nothing = amount is not None and amount <= 0
     if "reject" in effects:
@@ -220,6 +231,8 @@ def assess_invoice(ctx: Mapping[str, Any], policy: PaymentPolicy) -> dict[str, A
     sections = {f.section for f in deciding} | ({amount_section} if decision in ("pay", "nothing_payable") else set())
     if decision == "pay":
         sections.add("10.1")
+        if officer and any(f.effect == "authorised" for f in findings):
+            sections.add("9.3")
     return {
         "decision": decision,
         "reasons": [f.reason for f in deciding] or (

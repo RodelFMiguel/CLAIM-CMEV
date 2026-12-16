@@ -69,7 +69,15 @@ CLAIM-CMEV clone (`000023.jpg` with `000015.jpg` gives a complete estimate for a
 used only if it is running: then policy search, RAG explanations and message rewording are on;
 otherwise policy sections are fetched by number and messages use templates. The start script says
 which. The defaults are in [defaults.py](defaults.py); any of them can be overridden in the environment. Set `LANGSMITH_TRACING=true` and
-`LANGSMITH_API_KEY` to trace the graphs as in module 5.
+`LANGSMITH_API_KEY` to trace the graphs as in module 5; `start_all.sh` loads these (and anything else)
+from a `.env` file in `claim_buddy/` if one exists, so put your key there instead of exporting it every
+time (`.env` is git-ignored). `LANGSMITH_PROJECT` names the project traces land in (default: whatever
+LangSmith uses when unset). Each node the Claim Agent, Underwriting Agent and Finance Agent graphs run
+shows up as a traced step, including the Ollama calls for RAG and message rewording.
+
+Ollama being on also switches the policy retriever to semantic search (ChromaDB) instead of lookup by
+section number; put `CLAIM_BUDDY_POLICY_RETRIEVER=lookup` in `.env` too if you want the deterministic
+behaviour regardless of whether Ollama is running (see Known limits).
 
 On a MacBook Air the damage estimator runs on the CPU, about a second per photo. All nine processes
 need a few GB of memory; Ollama's `llama3.1:8b` needs about 8 GB more, so use it on a 16 GB machine.
@@ -117,3 +125,8 @@ keeps claims in memory, so a claim waiting for a reply is lost if the desk resta
 - **Every threshold is a placeholder** for the team to confirm in the three policy documents.
 - **Nothing is delivered or paid**: messages are stored and payments are scheduled records.
 - **Window timers are buttons** in the desk; production needs a scheduler.
+- **The Chroma policy retriever (on when Ollama is running) can miss a required section that no
+  rule's reason text mentions** &mdash; for example, the straight-through offer's own basis (section
+  7.1), queried only as "Claims handler policy section 7.1." with no extra context. That sends an
+  otherwise-clean claim to a person. Pin `CLAIM_BUDDY_POLICY_RETRIEVER=lookup` (see Run it) until the
+  query for a required-but-undecided section carries enough content to retrieve it reliably.

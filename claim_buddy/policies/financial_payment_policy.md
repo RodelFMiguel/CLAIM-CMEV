@@ -1,6 +1,6 @@
 # Financial Payment Policy for Motor Claims
 
-Policy ID: financial-payment-policy · Version 0.1.0 · Effective 2026-12-16 · Owner: Claims Finance
+Policy ID: financial-payment-policy · Version 0.2.0 · Effective 2026-12-16 · Owner: Claims Finance
 
 This policy governs how Claim Buddy pays motor own-damage claims after the Claim Agent hands them to Finance: payment to the panel workshop that repaired the car, or reimbursement to a policyholder who repaired it elsewhere. The Finance Agent applies it, and so does any finance officer who takes a case over. The numbers in this document are also held in `financial_payment_policy.yaml`. The two must always agree, and both carry the same version.
 
@@ -79,6 +79,8 @@ An invoice that fails any of 4.1 to 4.5 is rejected and returned to the submitte
 9.1 **Payment limit.** The Finance Agent may make a payment of up to SGD 5,000. A larger payment needs the recorded approval of a named finance approver.
 
 9.2 **One payment per claim.** A claim is paid once. A further invoice on a claim that has been paid is referred to a finance officer.
+
+9.3 **Officer payment.** A named finance officer may authorise payment of an invoice that the Finance Agent referred under sections 5.2, 5.3 or 6.2, held under section 8, or that needs approval under 9.1. The authorisation is recorded with the officer's name and a reason. It does not override a rejection, a missing or unverified payee account (7.1), or a claim already paid (9.2), and the amount is still the invoice total less the excess.
 
 ## 10. Payment and advice
 

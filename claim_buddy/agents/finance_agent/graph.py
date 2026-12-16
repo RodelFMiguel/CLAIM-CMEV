@@ -159,7 +159,8 @@ def build_invoice_graph(s: FinanceServices, checkpointer: Any = None):
                "workshop_gst_registered": (results.get("workshop") or {}).get("gst_registered"),
                "premium": None if isinstance(premium, Exception) else premium,
                "released": set(s.store.releases(payable["claim_id"])),
-               "approved_invoices": set(s.store.approvals(payable["claim_id"]))}
+               "approved_invoices": set(s.store.approvals(payable["claim_id"])),
+               "authorised_invoices": s.store.authorisations(payable["claim_id"])}
         return {"ctx": ctx, "audit": audit("gather", "facts_read", payee=payee_id)}
 
     async def assess(state: InvoiceState) -> dict[str, Any]:
@@ -183,7 +184,8 @@ def build_invoice_graph(s: FinanceServices, checkpointer: Any = None):
         decision, claim_id = state["decision"], state["claim_id"]
         payment = None
         if decision["decision"] == "pay":
-            approver = s.store.approvals(claim_id).get(state["invoice_id"], "finance_agent")
+            authorised = s.store.authorisations(claim_id).get(state["invoice_id"])
+            approver = (authorised or {}).get("by") or s.store.approvals(claim_id).get(state["invoice_id"], "finance_agent")
             try:
                 payment = await s.payments.create_payment(claim_id, state["invoice_id"], decision["payee_id"],
                                                           decision["amount_payable"], approver)
@@ -290,10 +292,31 @@ class FinanceAgent:
         return {"status": "approved", "claim_id": claim_id, "invoice_id": invoice_id, "approved_by": approved_by,
                 "rerun": await self._rerun(claim_id)}
 
+    async def officer_payment(self, claim_id: str, invoice_id: str, officer: str, reason: str) -> dict[str, Any]:
+        """Section 9.3: a named finance officer authorises payment of a referred, held or over-limit invoice.
+        The invoice is then run through the same rules, so a rejection, an unverified payee or an earlier
+        payment still stops it, and the amount is still the invoice total less the excess."""
+        if not officer:
+            return {"status": "refused", "reasons": ["an officer payment needs the officer's name (9.3)"]}
+        if not reason:
+            return {"status": "refused", "reasons": ["an officer payment needs a recorded reason (9.3)"]}
+        row = self.s.store.get(claim_id)
+        if row is None:
+            return {"status": "refused", "reasons": [f"no payable for {claim_id}"]}
+        if row["status"] == "paid":
+            return {"status": "refused", "reasons": [f"{claim_id} is already paid (9.2)"]}
+        invoice_id = invoice_id or row["last_invoice_id"]
+        if not invoice_id:
+            return {"status": "refused", "reasons": [f"no invoice has been submitted for {claim_id}"]}
+        self.s.store.authorise(claim_id, invoice_id, officer, reason)
+        result = await self.process_invoice(claim_id, invoice_id)
+        return {**result, "status": "authorised", "authorised_by": officer}
+
     def get_claim(self, claim_id: str) -> dict[str, Any]:
         row = self.s.store.get(claim_id)
         return {"claim_id": claim_id, "payable": row, "decisions": self.s.store.decisions(claim_id),
-                "releases": self.s.store.releases(claim_id), "approvals": self.s.store.approvals(claim_id)}
+                "releases": self.s.store.releases(claim_id), "approvals": self.s.store.approvals(claim_id),
+                "authorisations": self.s.store.authorisations(claim_id)}
 
     def list_payables(self) -> dict[str, Any]:
         return {"payables": [{k: r[k] for k in ("claim_id", "kind", "status", "last_invoice_id", "updated_at")}
@@ -312,12 +335,16 @@ class FinanceAgent:
         if action == "approve_payment":
             return await self.approve_payment(str(request["claim_id"]), str(request["invoice_id"]),
                                               str(request.get("approved_by", "")))
+        if action == "officer_payment":
+            return await self.officer_payment(str(request["claim_id"]), str(request.get("invoice_id") or ""),
+                                              str(request.get("officer", "")).strip(),
+                                              str(request.get("reason", "")).strip())
         if action == "get_claim":
             return self.get_claim(str(request["claim_id"]))
         if action == "list_payables":
             return self.list_payables()
         raise ValueError("action must be register_payable, process_invoice, release_hold, approve_payment, "
-                         "get_claim or list_payables")
+                         "officer_payment, get_claim or list_payables")
 
 
 def __getattr__(name: str) -> Any:

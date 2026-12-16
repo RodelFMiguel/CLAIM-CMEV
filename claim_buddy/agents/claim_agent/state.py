@@ -15,7 +15,8 @@ class ClaimState(TypedDict, total=False):
     photo_paths (relative to the shared photo folder)."""
     status: str
     """received → assessing → routed → (awaiting_photos | underwriting) → offered → awaiting_choice → booked,
-    or one of: self_repair, declined, human_review, closed_below_excess."""
+    or one of: self_repair, declined, human_review, closed_below_excess.
+    booked and self_repair become closed once the Finance Agent reports the payable paid (set by the desk)."""
 
     # Facts from policy administration
     policy: dict[str, Any]

@@ -1,4 +1,4 @@
-"""The Finance Agent's own records: payables, decisions, hold releases and payment approvals."""
+"""The Finance Agent's own records: payables, decisions, hold releases, payment approvals and officer payment authorisations."""
 
 from __future__ import annotations
 
@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS releases (
   PRIMARY KEY (claim_id, code));
 CREATE TABLE IF NOT EXISTS approvals (
   claim_id TEXT NOT NULL, invoice_id TEXT NOT NULL, approved_by TEXT NOT NULL, at TEXT NOT NULL,
+  PRIMARY KEY (claim_id, invoice_id));
+CREATE TABLE IF NOT EXISTS authorisations (
+  claim_id TEXT NOT NULL, invoice_id TEXT NOT NULL, authorised_by TEXT NOT NULL, reason TEXT NOT NULL, at TEXT NOT NULL,
   PRIMARY KEY (claim_id, invoice_id));
 """
 
@@ -76,6 +79,14 @@ class FinanceStore:
     def approvals(self, claim_id: str) -> dict[str, str]:
         return {r["invoice_id"]: r["approved_by"] for r in
                 self.conn.execute("SELECT * FROM approvals WHERE claim_id = ?", (claim_id,))}
+
+    def authorise(self, claim_id: str, invoice_id: str, by: str, reason: str) -> None:
+        self.conn.execute("INSERT OR REPLACE INTO authorisations VALUES (?,?,?,?,?)",
+                          (claim_id, invoice_id, by, reason, _now()))
+
+    def authorisations(self, claim_id: str) -> dict[str, dict[str, str]]:
+        return {r["invoice_id"]: {"by": r["authorised_by"], "reason": r["reason"], "at": r["at"]} for r in
+                self.conn.execute("SELECT * FROM authorisations WHERE claim_id = ?", (claim_id,))}
 
     def all_payables(self) -> list[dict[str, Any]]:
         return [self.get(r["claim_id"]) for r in

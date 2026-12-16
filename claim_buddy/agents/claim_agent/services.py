@@ -49,12 +49,21 @@ class McpTools:
 
     async def call(self, tool: str, **arguments: Any) -> dict[str, Any]:
         from fastmcp import Client
+
+        from agents import conversation_log as log
+        me, them, claim = log.me(), f"{self.name} MCP", log.claim_of(arguments)
+        log.record(sender=me, receiver=them, channel="MCP", kind="request", subject=tool, payload=arguments)
         try:
             async with Client(self.url) as client:
                 result = await client.call_tool(tool, arguments)
-            return json.loads(result.content[0].text)
+            answer = json.loads(result.content[0].text)
         except Exception as exc:  # noqa: BLE001 - every failure mode means the same to the caller
+            log.record(sender=them, receiver=me, channel="MCP", kind="error", subject=tool,
+                       payload=f"{type(exc).__name__}: {exc}", claim_id=claim)
             raise ServiceError(f"{self.name}.{tool}: {type(exc).__name__}: {exc}") from exc
+        log.record(sender=them, receiver=me, channel="MCP", kind="reply", subject=tool, payload=answer,
+                   claim_id=claim or log.claim_of(answer))
+        return answer
 
 
 class DamageService(Protocol):
@@ -115,6 +124,21 @@ class A2AUnderwriting:
         self.base_url, self.timeout = base_url, timeout_seconds
 
     async def refer(self, case: dict[str, Any]) -> dict[str, Any]:
+        from agents import conversation_log as log
+        claim = log.claim_of(case)
+        log.record(sender=log.me(), receiver="Underwriting Agent", channel="A2A", kind="request",
+                   subject="underwriting_review", payload=case, claim_id=claim)
+        try:
+            verdict = await self._refer(case)
+        except Exception as exc:
+            log.record(sender="Underwriting Agent", receiver=log.me(), channel="A2A", kind="error",
+                       subject="underwriting_review", payload=str(exc), claim_id=claim)
+            raise
+        log.record(sender="Underwriting Agent", receiver=log.me(), channel="A2A", kind="reply",
+                   subject="underwriting_review", payload=verdict, claim_id=claim)
+        return verdict
+
+    async def _refer(self, case: dict[str, Any]) -> dict[str, Any]:
         import httpx
         from a2a.client import A2ACardResolver, ClientConfig, create_client
         from a2a.helpers import new_text_message
@@ -124,9 +148,11 @@ class A2AUnderwriting:
         try:
             async with httpx.AsyncClient(timeout=self.timeout) as http:
                 card = await A2ACardResolver(httpx_client=http, base_url=self.base_url).get_agent_card()
-                client = await create_client(agent=card, client_config=ClientConfig(streaming=False))
+                client = await create_client(agent=card, client_config=ClientConfig(streaming=False, httpx_client=http))
                 try:
                     message = new_text_message(json.dumps(case, default=str), role=Role.ROLE_USER)
+                    from agents import conversation_log as log
+                    message.metadata.update({"sender": log.me()})
                     response = None
                     async for item in client.send_message(SendMessageRequest(message=message)):
                         response = item

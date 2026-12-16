@@ -24,7 +24,7 @@ import base64
 import hashlib
 import json
 import os
-from functools import cache
+
 from pathlib import Path
 
 import defaults
@@ -32,7 +32,7 @@ from typing import Any
 
 from fastmcp import FastMCP
 
-from ..common import APPEND, BUDDY_ROOT, READ_ONLY, InputError, answer, connect, db_path, now_iso, require
+from ..common import cache, APPEND, BUDDY_ROOT, READ_ONLY, InputError, answer, connect, db_path, now_iso, require
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS invoices (
