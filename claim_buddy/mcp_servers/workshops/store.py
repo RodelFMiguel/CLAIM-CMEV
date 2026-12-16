@@ -56,6 +56,10 @@ class WorkshopStore:
         panel = [self._workshop(r) for r in rows if vehicle_class in r["vehicle_classes"].split()]
         return {"vehicle_class": vehicle_class, "workshops": panel}
 
+    def list_workshops(self) -> dict[str, Any]:
+        rows = self.conn.execute("SELECT * FROM workshops ORDER BY workshop_id")
+        return {"workshops": [self._workshop(r) for r in rows]}
+
     def get_workshop(self, workshop_id: str) -> dict[str, Any]:
         row = self.conn.execute("SELECT * FROM workshops WHERE workshop_id = ?",
                                 (require(workshop_id, "workshop_id", 20),)).fetchone()

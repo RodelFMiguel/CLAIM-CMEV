@@ -217,6 +217,21 @@ class DemoWorkshopNetwork:
     async def send_tender(self, workshop: dict[str, Any], tender: dict[str, Any]) -> None:
         self.tenders.append({"workshop_id": workshop["workshop_id"], **tender})
 
+    async def list_workshops(self) -> list[dict[str, Any]]:
+        return [{"workshop_id": w["workshop_id"], "name": w["name"], "area": w["area"],
+                 "vehicle_classes": w["classes"], "panel_status": "active"} for w in self.panel_list]
+
+    async def get_workshop(self, workshop_id: str) -> dict[str, Any]:
+        for w in await self.list_workshops():
+            if w["workshop_id"] == workshop_id:
+                return w
+        raise ServiceError(f"no workshop {workshop_id}")
+
+    async def tenders_for(self, workshop_id: str) -> list[dict[str, Any]]:
+        return [{"claim_id": t["claim_id"], "workshop_id": workshop_id, "round": t["round"],
+                 "sent_at": f"{t['claim_id']}-{t['round']}", "job": {k: v for k, v in t.items() if k != "workshop_id"}}
+                for t in self.tenders if t["workshop_id"] == workshop_id]
+
 
 class OutboxNotifier:
     """Keeps every message instead of delivering it, optionally appending to a JSONL file."""

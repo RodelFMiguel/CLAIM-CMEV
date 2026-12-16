@@ -42,6 +42,7 @@ These were settled by the team. Build to them, and don't reopen them without bei
 | Underwriting Agent (A2A) | [agents/underwriting_agent/](agents/underwriting_agent/) | 8301 |
 | Finance Agent (A2A) | [agents/finance_agent/](agents/finance_agent/) | 8302 |
 | Demo desk (runs the Claim Agent in-process) | [ui/desk.py](ui/desk.py) | 8400 |
+| Workshop portal (fictitious; part of the desk) | [ui/workshop_portal.py](ui/workshop_portal.py) | 8400, `/workshop` |
 
 Shared defaults (CLAIM-CMEV location, photo folder, whether to use Ollama) are in [defaults.py](defaults.py). Every one can be overridden in the environment.
 

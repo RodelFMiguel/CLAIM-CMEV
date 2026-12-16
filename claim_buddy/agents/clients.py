@@ -41,6 +41,12 @@ class McpWorkshopNetwork:
     async def get_workshop(self, workshop_id: str) -> dict[str, Any]:
         return await self.tools.call("get_workshop", workshop_id=workshop_id)
 
+    async def list_workshops(self) -> list[dict[str, Any]]:
+        return (await self.tools.call("list_workshops"))["workshops"]
+
+    async def tenders_for(self, workshop_id: str) -> list[dict[str, Any]]:
+        return (await self.tools.call("list_tenders", workshop_id=workshop_id))["tenders"]
+
     async def send_tender(self, workshop: dict[str, Any], tender: dict[str, Any]) -> None:
         await self.tools.call("send_tender", claim_id=tender["claim_id"], workshop_id=workshop["workshop_id"],
                               round=tender["round"], job_json=json.dumps(tender, default=str))

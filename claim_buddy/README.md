@@ -59,6 +59,7 @@ Run `scripts/setup.sh --check` after adding them. The synthetic cost table is in
 ```sh
 scripts/start_all.sh          # all nine processes; logs in data/logs/
 open http://127.0.0.1:8400/   # report a claim, play policyholder, workshops and finance officer
+open http://127.0.0.1:8400/workshop   # workshop portal: each workshop's jobs, accept or decline
 scripts/stop_all.sh
 scripts/reset_demo_data.sh    # optional: fresh synthetic data on the next start
 ```
@@ -93,6 +94,11 @@ In the desk, try:
 | POL-1002 | New policy: underwriting approves, then the normal flow |
 | POL-1005 / POL-1009 | Declined: no own-damage cover / expired |
 | POL-1007 | Watch list: referred to a person (never mentioned to the customer) |
+
+Workshops can answer from their own page instead of the claim page: open the **Workshop portal**
+(`/workshop`), pick a workshop and accept or decline its new jobs. Each workshop sees only the jobs
+tendered to it (photos, parts, job value); the owner's name and registration appear once the job is
+booked with that workshop. The portal is fictitious: no sign-in, synthetic workshops.
 
 Edit the invoice draft on a booked claim to see Finance reject wrong sums, refer extra lines, or
 ask for approval above SGD 5,000.

@@ -32,6 +32,12 @@ def list_panel(vehicle_class: str) -> str:
 
 
 @mcp.tool(annotations=READ_ONLY)
+def list_workshops() -> str:
+    """Every workshop in the network, including suspended ones, with its panel status."""
+    return answer(lambda: store().list_workshops())
+
+
+@mcp.tool(annotations=READ_ONLY)
 def get_workshop(workshop_id: str) -> str:
     """One workshop: name, area, vehicle classes, GST registration and panel status."""
     return answer(lambda: store().get_workshop(workshop_id))

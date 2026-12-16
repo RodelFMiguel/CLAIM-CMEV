@@ -34,6 +34,7 @@ from agents.claim_agent.services import SGT, ServiceError, default_services
 from agents import conversation_log as log
 from agents.clients import A2AFinance, McpInvoices, McpNotifier, McpPayments
 from agents.webpage import LOG_CSS, conversation_html
+from ui.workshop_portal import WorkshopPortal
 
 POLICIES = {   # the seeded synthetic policies: registration, main driver, what the scenario shows
     "POL-1001": ("SKP3168L", "Lim Mei Ling", "clean: straight-through"),
@@ -151,6 +152,7 @@ def page(title: str, body: str) -> HTMLResponse:
                         f"<a href='/' style='color:#fff;font-weight:700'>Claim desk</a> "
                         f"<a href='http://127.0.0.1:8301/dashboard' style='color:#cfd6e6'>Underwriting Agent</a> "
                         f"<a href='http://127.0.0.1:8302/dashboard' style='color:#cfd6e6'>Finance Agent</a> "
+                        f"<a href='/workshop' style='color:#cfd6e6'>Workshop portal</a> "
                         f"<span class='muted' style='color:#aab'>"
                         f"· synthetic data · not a real insurer</span></header><main>{body}</main>{LOADER}{LIGHTBOX}</body></html>")
 
@@ -211,8 +213,8 @@ refreshing every 5 seconds. Synthetic data, not a real insurer.</span></div>
 
 
 class Desk:
-    def __init__(self) -> None:
-        self.services = default_services()
+    def __init__(self, services=None) -> None:
+        self.services = services or default_services()
         self.graph = build_graph(self.services, checkpointer=InMemorySaver())
         self.claims: dict[str, dict[str, Any]] = {}
         self.notes = McpNotifier()
@@ -310,7 +312,11 @@ click a picture to see it full size. <b id='picked'></b></p>
         plate, driver, _ = POLICIES.get(policy, POLICIES["POL-1001"])
         now = datetime.now(SGT).replace(microsecond=0)
         minutes = max(1, int(str(form.get("minutes_ago") or "45")))
-        claim_id = f"CB-{now:%m%d}-{len(self.claims) + 1:03d}"
+        # Time-based, so IDs stay unique across desk restarts: the MCP servers keep their records (tenders,
+        # messages, invoices) and would otherwise mix a new claim with an old one of the same ID.
+        claim_id = f"CB-{now:%m%d-%H%M%S}"
+        while claim_id in self.claims:
+            claim_id = f"{claim_id}x"
         report = {
             "claim_id": claim_id, "policy_number": policy, "vehicle_registration": plate,
             "driver_name": str(form.get("driver") or "").strip() or driver,
@@ -487,11 +493,13 @@ click a picture to see it full size. <b id='picked'></b></p>
             rows = []
             for w in sent:
                 answer = tender.get("responses", {}).get(w)
-                rows.append(f"<tr><td>{esc(w)} {esc(names.get(w, ''))}</td><td>" + (
+                rows.append(f"<tr><td>{esc(w)} {esc(names.get(w, ''))} <a class='muted' href='/workshop/{esc(w)}#"
+                            f"{esc(claim_id)}'>portal</a></td><td>" + (
                     esc(answer) if answer else button("Accept", "go", type="workshop_response", workshop_id=w,
                                                       decision="accept")
                     + button("Decline", "no", type="workshop_response", workshop_id=w, decision="decline")) + "</td></tr>")
-            out.append(f"<p><b>Workshops</b> (round {esc(tender.get('round'))}, accept or decline only)</p>"
+            out.append(f"<p><b>Workshops</b> (round {esc(tender.get('round'))}, accept or decline only; answer here "
+                       f"or in each workshop's <a href='/workshop'>portal</a>)</p>"
                        f"<table>{''.join(rows)}</table><p class='muted'>Timers:</p>"
                        + button("Offer window closed", type="offer_window_closed")
                        + button("Tender window closed", type="tender_window_closed"))
@@ -569,7 +577,7 @@ click a picture to see it full size. <b id='picked'></b></p>
         issuer = ({"type": "workshop", "id": state["chosen_workshop"]["workshop_id"], "name": state["chosen_workshop"]["name"],
                    "gst_registered": True} if panel else
                   {"type": "workshop", "id": None, "name": "Own Choice Garage", "gst_registered": True})
-        draft = {"invoice_number": f"INV-{claim_id[-3:]}-{n}", "invoice_date": datetime.now(SGT).date().isoformat(),
+        draft = {"invoice_number": f"INV-{claim_id.removeprefix('CB-')}-{n}", "invoice_date": datetime.now(SGT).date().isoformat(),
                  "claim_id": claim_id, "currency": "SGD", "issuer": issuer, "lines": lines, "subtotal": str(subtotal),
                  "gst": str(gst), "total": str(subtotal + gst), "paid": not panel}
         submitter = (f"workshop:{issuer['id']}" if panel
@@ -593,9 +601,12 @@ click a picture to see it full size. <b id='picked'></b></p>
         return f"<section><h2>Claim Agent audit trail</h2><table>{rows}</table></section>"
 
 
-def create_app() -> Starlette:
-    desk = Desk()
+def create_app(services=None) -> Starlette:
+    desk = Desk(services)
+    portal = WorkshopPortal(desk)
     return Starlette(routes=[
+        Route("/workshop", portal.choose), Route("/workshop/{workshop_id}", portal.jobs),
+        Route("/workshop/{workshop_id}/jobs/{claim_id}", portal.respond, methods=["POST"]),
         Route("/", desk.home), Route("/claims", desk.create, methods=["POST"]),
         Route("/claims/{claim_id}", desk.claim), Route("/claims/{claim_id}/event", desk.event, methods=["POST"]),
         Route("/claims/{claim_id}/invoice", desk.invoice, methods=["POST"]),
